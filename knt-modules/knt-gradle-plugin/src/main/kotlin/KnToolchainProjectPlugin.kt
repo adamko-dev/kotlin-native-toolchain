@@ -1,6 +1,7 @@
 package dev.adamko.kntoolchain
 
 import dev.adamko.kntoolchain.KnToolchainProjectExtension.Companion.EXTENSION_NAME
+import dev.adamko.kntoolchain.internal.KgpNativeVersionSource.Companion.kgpNativeVersion
 import dev.adamko.kntoolchain.internal.KnToolchainsDirSource.Companion.knToolchainsDir
 import dev.adamko.kntoolchain.internal.KnpDependenciesCoordsSpec.Companion.knpDependenciesCoordsSpec
 import dev.adamko.kntoolchain.internal.KnpDistributionConfigurations
@@ -9,7 +10,6 @@ import dev.adamko.kntoolchain.internal.utils.CACHE_DIR_TAG_FILENAME
 import dev.adamko.kntoolchain.tools.data.KnBuildPlatform
 import dev.adamko.kntoolchain.tools.data.KnpVersion
 import java.io.File
-import java.util.*
 import javax.inject.Inject
 import org.gradle.api.Plugin
 import org.gradle.api.Project
@@ -78,11 +78,11 @@ internal constructor(
         }
       )
       kotlinNativePrebuiltDistribution.version.convention(
-        providers.provider {
-          KnpVersion.allVersions.firstOrNull {
-            it.version == kotlinGradlePluginVersion
+        providers.kgpNativeVersion()
+          .map { kgpNativeVersion ->
+            KnpVersion.allVersions.firstOrNull { it.version == kgpNativeVersion }
           }
-        }
+          .orElse(KnpVersion.latestRelease)
       )
 
       kotlinNativePrebuiltDistribution.coordinates.convention(
@@ -169,17 +169,7 @@ internal constructor(
     )
   }
 
+  @IgnorableReturnValue
   private fun RegularFileProperty.convention(file: Provider<File>): RegularFileProperty =
     convention(objects.fileProperty().fileProvider(file))
-
-  companion object {
-    private val kotlinGradlePluginVersion: String? by lazy {
-      val propFileName = "project.properties"
-      val inputStream = this::class.java.classLoader!!.getResourceAsStream(propFileName)
-        ?: return@lazy null
-      val props = Properties()
-      inputStream.use { props.load(it) }
-      props.getProperty("project.version")
-    }
-  }
 }
