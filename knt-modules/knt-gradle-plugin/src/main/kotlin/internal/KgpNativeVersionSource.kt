@@ -84,12 +84,6 @@ internal constructor() : ValueSource<String, KgpNativeVersionSource.Parameters> 
 
     private val logger: Logger = Logging.getLogger(KgpNativeVersionSource::class.java)
 
-    // TODO Unknown versions: callers map the result onto `KnpVersion.allVersions`, and fall back to `KnpVersion.latestRelease`
-    //      if there is no match. That silently provisions a toolchain that doesn't match KGP.
-    //      If a version is detected but unknown, warn or fail with a clear error instead of falling back.
-    //      This also applies to the user-defined `kotlin.native.version` Gradle property:
-    //      a typo (e.g. `2.3.O`) or a version newer than KNT's data is replaced by `latestRelease` without notice,
-    //      so an explicit user choice is ignored, and KGP may compile with a different K/N version than KNT provisions.
     fun ProviderFactory.kgpNativeVersion(): Provider<String> {
       return of(KgpNativeVersionSource::class) { spec ->
         spec.parameters.kotlinNativeVersion.set(gradleProperty(KOTLIN_NATIVE_VERSION_GRADLE_PROPERTY))

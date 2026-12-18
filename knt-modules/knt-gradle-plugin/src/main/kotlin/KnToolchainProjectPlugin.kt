@@ -80,7 +80,18 @@ internal constructor(
       kotlinNativePrebuiltDistribution.version.convention(
         providers.kgpNativeVersion()
           .map { kgpNativeVersion ->
-            KnpVersion.allVersions.firstOrNull { it.version == kgpNativeVersion }
+            val knpVersion = KnpVersion.allVersions.firstOrNull { it.version == kgpNativeVersion }
+            if (knpVersion == null) {
+              error(
+                "Kotlin Native Toolchain does not support detected Kotlin/Native version '$kgpNativeVersion' " +
+                    "(from the `kotlin.native.version` Gradle property, or the Kotlin Gradle Plugin).\n" +
+                    "Supported versions: ${KnpVersion.allVersions.joinToString { it.version }}.\n" +
+                    "Either set a supported version explicitly " +
+                    "(e.g. `knToolchain.kotlinNativePrebuiltDistribution.version = KnpVersion.${KnpVersion.latestRelease.name}`), " +
+                    "or update Kotlin Native Toolchain."
+              )
+            }
+            knpVersion
           }
           .orElse(KnpVersion.latestRelease)
       )
