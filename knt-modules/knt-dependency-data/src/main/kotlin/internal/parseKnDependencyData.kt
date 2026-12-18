@@ -29,36 +29,27 @@ internal fun parseKnDependencyData(source: String, content: String): ParsedKnDep
   val tokens = tokenize(source, content)
   val document = TomlSubsetParser(tokens).parseDocument()
 
-  val kotlinVersion = parseRoot(source, document.root)
+  val root = parseRoot(source, document.root)
 
   checkNoDuplicateTables(source, document.tables)
-
-  val artifactsTable = document.tables.find { it.name == ARTIFACTS_TABLE }
-  val artifacts = if (artifactsTable != null) {
-    parseArtifacts(artifactsTable)
-  } else {
-    emptyMap()
-  }
 
   val buildPlatforms = KnBuildPlatform.allPlatforms.associateBy { "${it.family.name}-${it.arch.name}" }
   val compileTargets = KnCompileTarget.allTargets.associateBy { it.name }
 
-  val buildPlatformTables = document.tables.filter { it.name != ARTIFACTS_TABLE }
-
-  val dependencies = buildPlatformTables.associate { table ->
+  val dependencies = document.tables.associate { table ->
     val buildPlatform = buildPlatforms[table.name]
       ?: table.position.parseError("unknown build platform '${table.name}'")
-    val buildPlatformDependencies = parseBuildPlatform(table, compileTargets, artifacts)
+    val buildPlatformDependencies = parseBuildPlatform(table, compileTargets, root.baseUrl)
     buildPlatform to buildPlatformDependencies
   }
 
-  return ParsedKnDependencyDataImpl(kotlinVersion, dependencies)
+  return ParsedKnDependencyDataImpl(root.kotlinVersion, dependencies)
 }
 
 private const val FORMAT_KEY = "format"
 private const val FORMAT_VERSION = 1L
 private const val KOTLIN_VERSION_KEY = "kotlinVersion"
-private const val ARTIFACTS_TABLE = "artifacts"
+private const val BASE_URL_KEY = "baseUrl"
 private const val SAME_AS_KEY = "sameAs"
 
 
@@ -72,12 +63,18 @@ private data class ParsedKnDependencyDataImpl(
 
 //region Data mapping
 
+/** The values of the root table. */
+private data class RootTable(
+  val kotlinVersion: String,
+  val baseUrl: String,
+)
+
 /**
- * The root table must contain only `format = 1` and `kotlinVersion = "<version>"`.
+ * The root table must contain `format = 1`, `kotlinVersion = "<version>"`, and `baseUrl = "<url>"`.
  *
- * @returns the Kotlin version.
+ * Unknown keys are ignored.
  */
-private fun parseRoot(source: String, root: Map<String, TomlValue>): String {
+private fun parseRoot(source: String, root: Map<String, TomlValue>): RootTable {
   val format = root[FORMAT_KEY]
     ?: error("Invalid $source: missing '$FORMAT_KEY = $FORMAT_VERSION'")
   val formatVersion = when (format) {
@@ -88,15 +85,19 @@ private fun parseRoot(source: String, root: Map<String, TomlValue>): String {
     format.position.parseError("unsupported $FORMAT_KEY, expected '$FORMAT_VERSION'")
   }
 
-  root.forEach { (key, value) ->
-    if (key != FORMAT_KEY && key != KOTLIN_VERSION_KEY) {
-      value.position.parseError("unexpected key '$key'")
-    }
-  }
-
   val kotlinVersion = root[KOTLIN_VERSION_KEY]
     ?: error("Invalid $source: missing '$KOTLIN_VERSION_KEY'")
-  return kotlinVersion.string()
+
+  val baseUrl = root[BASE_URL_KEY]
+    ?: error("Invalid $source: missing '$BASE_URL_KEY'")
+  if (!baseUrl.string().endsWith("/")) {
+    baseUrl.position.parseError("$BASE_URL_KEY must end with '/'")
+  }
+
+  return RootTable(
+    kotlinVersion = kotlinVersion.string(),
+    baseUrl = baseUrl.string(),
+  )
 }
 
 /** Fail if any table name is used more than once, reporting every duplicate. */
@@ -115,15 +116,11 @@ private fun checkNoDuplicateTables(source: String, tables: List<TomlTable>) {
   }
 }
 
-/** Parse `"<coordinates>" = "<artifact>"` entries. */
-private fun parseArtifacts(table: TomlTable): Map<String, String> =
-  table.entries.mapValues { (_, artifact) -> artifact.string() }
-
 /** Parse `<compile target> = [...]` and `<compile target> = { sameAs = "<compile target>" }` entries. */
 private fun parseBuildPlatform(
   table: TomlTable,
   compileTargets: Map<String, KnCompileTarget>,
-  artifacts: Map<String, String>,
+  baseUrl: String,
 ): Map<KnCompileTarget, Set<KnpDependency>> {
 
   fun findCompileTarget(name: String, position: Position): KnCompileTarget {
@@ -140,7 +137,7 @@ private fun parseBuildPlatform(
   val dependencies =
     entries.entries.fold(emptyMap<KnCompileTarget, Set<KnpDependency>>()) { acc, (compileTarget, value) ->
       when (value) {
-        is TomlValue.Array -> acc + (compileTarget to parseDependencies(value, artifacts))
+        is TomlValue.Array -> acc + (compileTarget to parseDependencies(value, baseUrl))
         else               -> acc
       }
     }
@@ -162,34 +159,31 @@ private fun parseBuildPlatform(
   }
 }
 
-/** Convert an array of dependency coordinates to [KnpDependency]s. */
-private fun parseDependencies(array: TomlValue.Array, artifacts: Map<String, String>): Set<KnpDependency> {
+/** Convert an array of dependency paths, relative to [baseUrl], to [KnpDependency]s. */
+private fun parseDependencies(array: TomlValue.Array, baseUrl: String): Set<KnpDependency> {
   if (array.items.isEmpty()) {
     array.position.parseError("array must not be empty")
   }
 
   return array.items.mapTo(linkedSetOf()) { item ->
-    val coord = item.string()
-    try {
-      KnpDependency(coord = coord, artifact = artifacts[coord])
-    } catch (e: IllegalStateException) {
-      item.position.parseError(e.message ?: "invalid coordinates")
+    val path = item.string()
+    if (path.isBlank() || path.startsWith("/")) {
+      item.position.parseError("expected a relative path, but was '$path'")
     }
+    KnpDependency(baseUrl = baseUrl, path = path)
   }
 }
 
-/** Get the value of `{ sameAs = "<compile target>" }`. */
+/**
+ * Get the value of `{ sameAs = "<compile target>" }`.
+ *
+ * Unknown keys are ignored.
+ */
 private fun TomlValue.sameAs(): TomlValue {
   val table = when (this) {
     is TomlValue.InlineTable -> this
     else                     ->
       position.parseError("expected an array of dependencies, or '{ $SAME_AS_KEY = \"<compile target>\" }'")
-  }
-
-  table.entries.keys.forEach { key ->
-    if (key != SAME_AS_KEY) {
-      position.parseError("unexpected key '$key'")
-    }
   }
 
   val sameAs = table.entries[SAME_AS_KEY]

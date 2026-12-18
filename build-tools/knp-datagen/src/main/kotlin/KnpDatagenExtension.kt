@@ -1,6 +1,7 @@
 package dev.adamko.kntoolchain.tools
 
 import javax.inject.Inject
+import org.gradle.api.file.Directory
 import org.gradle.api.file.DirectoryProperty
 import org.gradle.api.file.RegularFile
 import org.gradle.api.provider.Property
@@ -15,6 +16,16 @@ internal constructor() {
   internal val knpVariantsDataFile: Provider<RegularFile>
     get() = dataDir.file("KotlinNativePrebuiltVariants.json")
 
+  /**
+   * The committed `konan.properties` files and their metadata,
+   * synced from the output of [dev.adamko.kntoolchain.tools.tasks.KonanPropertiesDownloadTask].
+   */
+  internal val konanPropertiesDir: Provider<Directory>
+    get() = dataDir.dir("konan-properties")
+
+  /**
+   * The committed report, synced from the output of [dev.adamko.kntoolchain.tools.tasks.KonanDependenciesReportTask].
+   */
   internal val konanDependenciesReportFile: Provider<RegularFile>
     get() = dataDir.file("KonanDependenciesReport.json")
 
@@ -25,10 +36,14 @@ internal constructor() {
    */
   abstract val generatedKnpDependenciesDataDir: DirectoryProperty
 
+  /**
+   * Re-discover the available kotlin-native-prebuilt distributions, and update [knpVariantsDataFile].
+   */
   abstract val regenerateData: Property<Boolean>
 
   /**
-   * Allow updating [generatedKnpDependenciesDataDir] if it differs from the generated code.
+   * Allow updating [generatedKnpDependenciesDataDir], [konanDependenciesReportFile], and [konanPropertiesDir]
+   * if they differ from the generated data.
    * Otherwise, the build fails.
    *
    * Defaults to the Gradle property `knpDataAllowUpdate`.

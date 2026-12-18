@@ -6,7 +6,11 @@ import io.kotest.matchers.collections.shouldBeEmpty
 import io.kotest.matchers.collections.shouldBeUnique
 import io.kotest.matchers.collections.shouldNotBeEmpty
 import io.kotest.matchers.nulls.shouldNotBeNull
+import io.kotest.matchers.or
+import io.kotest.matchers.should
 import io.kotest.matchers.shouldBe
+import io.kotest.matchers.string.endWith
+import io.kotest.matchers.string.shouldStartWith
 import org.junit.jupiter.api.DynamicTest
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.TestFactory
@@ -49,8 +53,11 @@ class KnDependencyDataTest {
   }
 
   @Test
-  fun `knDependencyData should contain artifacts`() {
-    knDependencyData.flatMap { it.dependencies }.mapNotNull { it.artifact }.shouldNotBeEmpty()
+  fun `knDependencyData dependencies should be archives on download_jetbrains_com`() {
+    knDependencyData.flatMap { it.dependencies }.forEach { dependency ->
+      dependency.url shouldStartWith "https://download.jetbrains.com/kotlin/native/"
+      dependency.url should endWith(".tar.gz").or(endWith(".zip"))
+    }
   }
 
   @Test

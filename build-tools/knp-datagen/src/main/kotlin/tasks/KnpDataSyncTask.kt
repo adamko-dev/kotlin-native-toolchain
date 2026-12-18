@@ -1,6 +1,7 @@
 package dev.adamko.kntoolchain.tools.tasks
 
 import dev.adamko.kntoolchain.tools.KnpDatagenPlugin.Companion.ALLOW_UPDATE_PROPERTY
+import dev.adamko.kntoolchain.tools.internal.utils.readNormalisedText
 import java.nio.file.Path
 import javax.inject.Inject
 import kotlin.io.path.*
@@ -104,7 +105,7 @@ internal constructor(
         .filter { it.isRegularFile() }
         .associate { file ->
           val path = file.relativeTo(dir).invariantSeparatorsPathString
-          val content = file.readLines(Charsets.UTF_8).joinToString("\n").trim()
+          val content = file.readNormalisedText()
           path to content
         }
     }

@@ -138,7 +138,7 @@ private fun downloadKotlinStdlibMavenMetadata(
 
   val request =
     HttpRequest.newBuilder().apply {
-      uri(URI("https://repo1.maven.org/maven2/org/jetbrains/kotlin/kotlin-stdlib/maven-metadata.xml"))
+      uri(URI("${MAVEN_CENTRAL_URL}org/jetbrains/kotlin/kotlin-stdlib/maven-metadata.xml"))
       timeout(Duration.ofSeconds(30))
       GET()
       fileChecksum?.let {

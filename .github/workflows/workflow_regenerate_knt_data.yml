@@ -42,7 +42,11 @@ jobs:
           java-version: |
             21
 
-      - name: Run Gradle task
+      # Published distributions never change, so only konan.properties files of new distributions are downloaded.
+      - name: Download new konan.properties files, and regenerate Konan dependencies report
+        run: ./gradlew konanPropertiesSync konanDependenciesReportSync -PkntRegenerate=true
+
+      - name: Regenerate data
         run: ./gradlew assemble -PkntRegenerate=true
 
       - name: Detect changes
@@ -104,7 +108,7 @@ jobs:
 
           gh pr create \
             --title "Regenerate knt-dependency-data" \
-            --body 'Update generated files using `./gradlew assemble -PkntRegenerate=true`' \
+            --body 'Update generated files using `./gradlew konanPropertiesSync konanDependenciesReportSync -PkntRegenerate=true`, then `./gradlew assemble -PkntRegenerate=true`' \
             --base main \
             --head update-knt-dependency-data
 

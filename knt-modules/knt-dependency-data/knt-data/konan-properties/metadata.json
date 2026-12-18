@@ -1,0 +1,585 @@
+{
+  "files": {
+    "kotlin-native-prebuilt-2.0.0-linux-x86_64-konan.properties": {
+      "version": "2.0.0",
+      "buildPlatform": "linux:x86_64",
+      "archiveUrl": "https://repo1.maven.org/maven2/org/jetbrains/kotlin/kotlin-native-prebuilt/2.0.0/kotlin-native-prebuilt-2.0.0-linux-x86_64.tar.gz",
+      "archiveSha1": "c6e185071e90e94762626062155926fd278fc9a2",
+      "konanPropertiesSha256": "92bf53f2eace5b82d04c25a2b24cff83b39cffba452a0e6e61db701c29c0fe77"
+    },
+    "kotlin-native-prebuilt-2.0.0-macos-aarch64-konan.properties": {
+      "version": "2.0.0",
+      "buildPlatform": "macos:aarch64",
+      "archiveUrl": "https://repo1.maven.org/maven2/org/jetbrains/kotlin/kotlin-native-prebuilt/2.0.0/kotlin-native-prebuilt-2.0.0-macos-aarch64.tar.gz",
+      "archiveSha1": "ec0d4ffcf2f4c6e438cf915ec5fe2cc65ba48a6d",
+      "konanPropertiesSha256": "98522fe47ce79a80443b9a966a789f9a5987d61b5c34ceee5342ee01cd726a7a"
+    },
+    "kotlin-native-prebuilt-2.0.0-macos-x86_64-konan.properties": {
+      "version": "2.0.0",
+      "buildPlatform": "macos:x86_64",
+      "archiveUrl": "https://repo1.maven.org/maven2/org/jetbrains/kotlin/kotlin-native-prebuilt/2.0.0/kotlin-native-prebuilt-2.0.0-macos-x86_64.tar.gz",
+      "archiveSha1": "4a5e8aac254199a2991a642d8316ebe3460810de",
+      "konanPropertiesSha256": "09982667d71d7d5ce58e72f5786737d0179be5e5bbc8f1e056aa2d6e1db857ec"
+    },
+    "kotlin-native-prebuilt-2.0.0-windows-x86_64-konan.properties": {
+      "version": "2.0.0",
+      "buildPlatform": "windows:x86_64",
+      "archiveUrl": "https://repo1.maven.org/maven2/org/jetbrains/kotlin/kotlin-native-prebuilt/2.0.0/kotlin-native-prebuilt-2.0.0-windows-x86_64.zip",
+      "archiveSha1": "9a8def71b1bb99ba903f51a1d4b5cd86f2f0b17a",
+      "konanPropertiesSha256": "fbf45406a77e26e0d0f3ded824a997963988d0e1a4bcbae302b097245172de73"
+    },
+    "kotlin-native-prebuilt-2.0.10-linux-x86_64-konan.properties": {
+      "version": "2.0.10",
+      "buildPlatform": "linux:x86_64",
+      "archiveUrl": "https://repo1.maven.org/maven2/org/jetbrains/kotlin/kotlin-native-prebuilt/2.0.10/kotlin-native-prebuilt-2.0.10-linux-x86_64.tar.gz",
+      "archiveSha1": "b5be9d5ccf90ce1a6b3404963e0d80ca3afaf12f",
+      "konanPropertiesSha256": "cd7b5c98542d5de0ad540da504c04b95b6c70efb8e6d20b25ac6fcb7be9fc072"
+    },
+    "kotlin-native-prebuilt-2.0.10-macos-aarch64-konan.properties": {
+      "version": "2.0.10",
+      "buildPlatform": "macos:aarch64",
+      "archiveUrl": "https://repo1.maven.org/maven2/org/jetbrains/kotlin/kotlin-native-prebuilt/2.0.10/kotlin-native-prebuilt-2.0.10-macos-aarch64.tar.gz",
+      "archiveSha1": "c4a212d54787d8b9e630402db59231f16755db3d",
+      "konanPropertiesSha256": "9f8a6627c564e178b932e20e42e92eaf3dacc69fe96a70ee21aa27e8a354cabd"
+    },
+    "kotlin-native-prebuilt-2.0.10-macos-x86_64-konan.properties": {
+      "version": "2.0.10",
+      "buildPlatform": "macos:x86_64",
+      "archiveUrl": "https://repo1.maven.org/maven2/org/jetbrains/kotlin/kotlin-native-prebuilt/2.0.10/kotlin-native-prebuilt-2.0.10-macos-x86_64.tar.gz",
+      "archiveSha1": "1c9b15136c014774c12bd09523d49b1461afd16a",
+      "konanPropertiesSha256": "ebc15540e87fe7f508be5b510cc00fa603bb245008cd35b4f589aa7f99bd1bd7"
+    },
+    "kotlin-native-prebuilt-2.0.10-windows-x86_64-konan.properties": {
+      "version": "2.0.10",
+      "buildPlatform": "windows:x86_64",
+      "archiveUrl": "https://repo1.maven.org/maven2/org/jetbrains/kotlin/kotlin-native-prebuilt/2.0.10/kotlin-native-prebuilt-2.0.10-windows-x86_64.zip",
+      "archiveSha1": "cbdb413d59f2635c2fd8433cd6a06b0e6922c586",
+      "konanPropertiesSha256": "6f8288b2fc31322b12c751a5315483573606a180341b711c448d1c2babc3508c"
+    },
+    "kotlin-native-prebuilt-2.0.20-linux-x86_64-konan.properties": {
+      "version": "2.0.20",
+      "buildPlatform": "linux:x86_64",
+      "archiveUrl": "https://repo1.maven.org/maven2/org/jetbrains/kotlin/kotlin-native-prebuilt/2.0.20/kotlin-native-prebuilt-2.0.20-linux-x86_64.tar.gz",
+      "archiveSha1": "6753cd370ecaeb1fa2db2261523c2539e0c3bc4c",
+      "konanPropertiesSha256": "74227c17f7962f85e08579fed04da0b96e0a5e953e7a810e17c2fdc4078e31b4"
+    },
+    "kotlin-native-prebuilt-2.0.20-macos-aarch64-konan.properties": {
+      "version": "2.0.20",
+      "buildPlatform": "macos:aarch64",
+      "archiveUrl": "https://repo1.maven.org/maven2/org/jetbrains/kotlin/kotlin-native-prebuilt/2.0.20/kotlin-native-prebuilt-2.0.20-macos-aarch64.tar.gz",
+      "archiveSha1": "af5a3e9d9de8f8d81d0aa7187e347be3d8750dae",
+      "konanPropertiesSha256": "bf74172a2af823e9f9ff99bee26c4e4c2fb91146338a0edb69100e833dbedcef"
+    },
+    "kotlin-native-prebuilt-2.0.20-macos-x86_64-konan.properties": {
+      "version": "2.0.20",
+      "buildPlatform": "macos:x86_64",
+      "archiveUrl": "https://repo1.maven.org/maven2/org/jetbrains/kotlin/kotlin-native-prebuilt/2.0.20/kotlin-native-prebuilt-2.0.20-macos-x86_64.tar.gz",
+      "archiveSha1": "b62c3698f27c63f135dddc6ff48c9daeb95687fb",
+      "konanPropertiesSha256": "fd76645373d4f48a5acb3931a5903ca8053c362a7cc295b6418918ad8c9361e4"
+    },
+    "kotlin-native-prebuilt-2.0.20-windows-x86_64-konan.properties": {
+      "version": "2.0.20",
+      "buildPlatform": "windows:x86_64",
+      "archiveUrl": "https://repo1.maven.org/maven2/org/jetbrains/kotlin/kotlin-native-prebuilt/2.0.20/kotlin-native-prebuilt-2.0.20-windows-x86_64.zip",
+      "archiveSha1": "b4e032b7049069188fc71e57dd8f0217e4bf62d6",
+      "konanPropertiesSha256": "42b4ffc5aea25aa2e8647c1165248847136fe2eec97f35b761bd5301536c6494"
+    },
+    "kotlin-native-prebuilt-2.0.21-linux-x86_64-konan.properties": {
+      "version": "2.0.21",
+      "buildPlatform": "linux:x86_64",
+      "archiveUrl": "https://repo1.maven.org/maven2/org/jetbrains/kotlin/kotlin-native-prebuilt/2.0.21/kotlin-native-prebuilt-2.0.21-linux-x86_64.tar.gz",
+      "archiveSha1": "6b8a964a34501afb86b8b3562aec6a5ca8791886",
+      "konanPropertiesSha256": "2cdc0911dd7c4dd31987e952040cd31c91ded9e00cdb1e937b450b267f800df6"
+    },
+    "kotlin-native-prebuilt-2.0.21-macos-aarch64-konan.properties": {
+      "version": "2.0.21",
+      "buildPlatform": "macos:aarch64",
+      "archiveUrl": "https://repo1.maven.org/maven2/org/jetbrains/kotlin/kotlin-native-prebuilt/2.0.21/kotlin-native-prebuilt-2.0.21-macos-aarch64.tar.gz",
+      "archiveSha1": "99b55b57d1732aed20a15cd8a27994705ced32a0",
+      "konanPropertiesSha256": "0b4c8ec5472b2c4f0ccd1ade57c514fe9298e7795e7ddc01862b2c3001ba66fd"
+    },
+    "kotlin-native-prebuilt-2.0.21-macos-x86_64-konan.properties": {
+      "version": "2.0.21",
+      "buildPlatform": "macos:x86_64",
+      "archiveUrl": "https://repo1.maven.org/maven2/org/jetbrains/kotlin/kotlin-native-prebuilt/2.0.21/kotlin-native-prebuilt-2.0.21-macos-x86_64.tar.gz",
+      "archiveSha1": "21093cddbb5b11103fc72c01f18377350b2493fa",
+      "konanPropertiesSha256": "9adebedd4f3c6a323c9e85037d6ff72f456da22222093831499f66eca4aaf955"
+    },
+    "kotlin-native-prebuilt-2.0.21-windows-x86_64-konan.properties": {
+      "version": "2.0.21",
+      "buildPlatform": "windows:x86_64",
+      "archiveUrl": "https://repo1.maven.org/maven2/org/jetbrains/kotlin/kotlin-native-prebuilt/2.0.21/kotlin-native-prebuilt-2.0.21-windows-x86_64.zip",
+      "archiveSha1": "3a4fff250c2c30cb3c4b13c9927be8dc4b4dfe63",
+      "konanPropertiesSha256": "c5441a894f1294f2488ac1c8cee71bfb00e7504ce4d3f0ca505ad04a1c46f71d"
+    },
+    "kotlin-native-prebuilt-2.1.0-linux-x86_64-konan.properties": {
+      "version": "2.1.0",
+      "buildPlatform": "linux:x86_64",
+      "archiveUrl": "https://repo1.maven.org/maven2/org/jetbrains/kotlin/kotlin-native-prebuilt/2.1.0/kotlin-native-prebuilt-2.1.0-linux-x86_64.tar.gz",
+      "archiveSha1": "1261da0e75a23c14ddf33881848dd5ff0ac7562f",
+      "konanPropertiesSha256": "358d8a24110de90b533ef8ffd0a9c2b4d6c1a4ce7512baada7371cda22be8a33"
+    },
+    "kotlin-native-prebuilt-2.1.0-macos-aarch64-konan.properties": {
+      "version": "2.1.0",
+      "buildPlatform": "macos:aarch64",
+      "archiveUrl": "https://repo1.maven.org/maven2/org/jetbrains/kotlin/kotlin-native-prebuilt/2.1.0/kotlin-native-prebuilt-2.1.0-macos-aarch64.tar.gz",
+      "archiveSha1": "2a9b3b3b9ee0174a70456ba253b1f8df83e26e52",
+      "konanPropertiesSha256": "6b4df07a72f63c9c4ce43a804a27dd136528d9cad4cd05663c852173f1c2dc8a"
+    },
+    "kotlin-native-prebuilt-2.1.0-macos-x86_64-konan.properties": {
+      "version": "2.1.0",
+      "buildPlatform": "macos:x86_64",
+      "archiveUrl": "https://repo1.maven.org/maven2/org/jetbrains/kotlin/kotlin-native-prebuilt/2.1.0/kotlin-native-prebuilt-2.1.0-macos-x86_64.tar.gz",
+      "archiveSha1": "1277dbcaca7ab4d1f3453408bb1b2ec8cc8278ec",
+      "konanPropertiesSha256": "6a588f71041b4a4dd80866ae835f8e00bf4c478f3949fcebadbc63e38f5e8fcc"
+    },
+    "kotlin-native-prebuilt-2.1.0-windows-x86_64-konan.properties": {
+      "version": "2.1.0",
+      "buildPlatform": "windows:x86_64",
+      "archiveUrl": "https://repo1.maven.org/maven2/org/jetbrains/kotlin/kotlin-native-prebuilt/2.1.0/kotlin-native-prebuilt-2.1.0-windows-x86_64.zip",
+      "archiveSha1": "374db15fc57412e0afe35da0c157f3d8490ebe24",
+      "konanPropertiesSha256": "cb2e244c977e08f9e286a3cba24be2685cd5c567b2482b6f97c92fed7eebddb7"
+    },
+    "kotlin-native-prebuilt-2.1.10-linux-x86_64-konan.properties": {
+      "version": "2.1.10",
+      "buildPlatform": "linux:x86_64",
+      "archiveUrl": "https://repo1.maven.org/maven2/org/jetbrains/kotlin/kotlin-native-prebuilt/2.1.10/kotlin-native-prebuilt-2.1.10-linux-x86_64.tar.gz",
+      "archiveSha1": "cfcd2fb8c8a192199d9ea9716431c2ed81a4e08d",
+      "konanPropertiesSha256": "bb2e22d2005d2fe04b30fc4935e1019c1ceaeabf2d1c1d2b800b8e97fb80a572"
+    },
+    "kotlin-native-prebuilt-2.1.10-macos-aarch64-konan.properties": {
+      "version": "2.1.10",
+      "buildPlatform": "macos:aarch64",
+      "archiveUrl": "https://repo1.maven.org/maven2/org/jetbrains/kotlin/kotlin-native-prebuilt/2.1.10/kotlin-native-prebuilt-2.1.10-macos-aarch64.tar.gz",
+      "archiveSha1": "90f94b781d394206faaa27fef531f1c3b7b7aee6",
+      "konanPropertiesSha256": "0b94027f420d6f9af8f1c75ee4aa8b95e6e7cdb2f38a61996f3461b1318d419e"
+    },
+    "kotlin-native-prebuilt-2.1.10-macos-x86_64-konan.properties": {
+      "version": "2.1.10",
+      "buildPlatform": "macos:x86_64",
+      "archiveUrl": "https://repo1.maven.org/maven2/org/jetbrains/kotlin/kotlin-native-prebuilt/2.1.10/kotlin-native-prebuilt-2.1.10-macos-x86_64.tar.gz",
+      "archiveSha1": "b7da5c9396c55c378df50172cfb73a603110429b",
+      "konanPropertiesSha256": "72ecc70a9fe18d22803fe9e089d48647d1cb4e149678f9f6386ef7893fbc3c8b"
+    },
+    "kotlin-native-prebuilt-2.1.10-windows-x86_64-konan.properties": {
+      "version": "2.1.10",
+      "buildPlatform": "windows:x86_64",
+      "archiveUrl": "https://repo1.maven.org/maven2/org/jetbrains/kotlin/kotlin-native-prebuilt/2.1.10/kotlin-native-prebuilt-2.1.10-windows-x86_64.zip",
+      "archiveSha1": "4056a106bd23eb7733021667ea0f9b5befca58b9",
+      "konanPropertiesSha256": "022e2bc6174cac64987d56edf11c92b95590b37348a55d7a2f69972b2cd82350"
+    },
+    "kotlin-native-prebuilt-2.1.20-linux-x86_64-konan.properties": {
+      "version": "2.1.20",
+      "buildPlatform": "linux:x86_64",
+      "archiveUrl": "https://repo1.maven.org/maven2/org/jetbrains/kotlin/kotlin-native-prebuilt/2.1.20/kotlin-native-prebuilt-2.1.20-linux-x86_64.tar.gz",
+      "archiveSha1": "42a19d0cfc12ebafaede672e8f2750331418a250",
+      "konanPropertiesSha256": "71f4a8ff821da47a47cd6241d795453833ee6e18916271c501a70dcb4e199f57"
+    },
+    "kotlin-native-prebuilt-2.1.20-macos-aarch64-konan.properties": {
+      "version": "2.1.20",
+      "buildPlatform": "macos:aarch64",
+      "archiveUrl": "https://repo1.maven.org/maven2/org/jetbrains/kotlin/kotlin-native-prebuilt/2.1.20/kotlin-native-prebuilt-2.1.20-macos-aarch64.tar.gz",
+      "archiveSha1": "d2e71323ba0304840cdd808a7750fe2660c93692",
+      "konanPropertiesSha256": "bf4e3c164fb3c4f6e8a4e717595de02124f49346d025aa9e63c17ad4d9839761"
+    },
+    "kotlin-native-prebuilt-2.1.20-macos-x86_64-konan.properties": {
+      "version": "2.1.20",
+      "buildPlatform": "macos:x86_64",
+      "archiveUrl": "https://repo1.maven.org/maven2/org/jetbrains/kotlin/kotlin-native-prebuilt/2.1.20/kotlin-native-prebuilt-2.1.20-macos-x86_64.tar.gz",
+      "archiveSha1": "c6ea9d6325948bd0978e5028157c410c82e2bd6e",
+      "konanPropertiesSha256": "098a1b24550f4e546b3d15f5104d80436393c60fec2ce78921e5d530c8a79792"
+    },
+    "kotlin-native-prebuilt-2.1.20-windows-x86_64-konan.properties": {
+      "version": "2.1.20",
+      "buildPlatform": "windows:x86_64",
+      "archiveUrl": "https://repo1.maven.org/maven2/org/jetbrains/kotlin/kotlin-native-prebuilt/2.1.20/kotlin-native-prebuilt-2.1.20-windows-x86_64.zip",
+      "archiveSha1": "f8043b98e3b5065280c1ddf53c326c079a949cb9",
+      "konanPropertiesSha256": "7f8750b2a0c12c47c6ccaf7c9ebfab96a2ace4c9a5a20e7303a160813d585e13"
+    },
+    "kotlin-native-prebuilt-2.1.21-linux-x86_64-konan.properties": {
+      "version": "2.1.21",
+      "buildPlatform": "linux:x86_64",
+      "archiveUrl": "https://repo1.maven.org/maven2/org/jetbrains/kotlin/kotlin-native-prebuilt/2.1.21/kotlin-native-prebuilt-2.1.21-linux-x86_64.tar.gz",
+      "archiveSha1": "9bdf3394077e214a3b5552abe8223e4495055974",
+      "konanPropertiesSha256": "32e41a0f812f520c170a503f1e6a5711ecbb2ff5a6ca0b38eab6e7cc0639578f"
+    },
+    "kotlin-native-prebuilt-2.1.21-macos-aarch64-konan.properties": {
+      "version": "2.1.21",
+      "buildPlatform": "macos:aarch64",
+      "archiveUrl": "https://repo1.maven.org/maven2/org/jetbrains/kotlin/kotlin-native-prebuilt/2.1.21/kotlin-native-prebuilt-2.1.21-macos-aarch64.tar.gz",
+      "archiveSha1": "f703dba4aac3915148bbf8fa49909d826f5f7fe6",
+      "konanPropertiesSha256": "6e81d2a52ae7316401cd773b3f31223cb912e9bae7b7c971ed46180657cd6be2"
+    },
+    "kotlin-native-prebuilt-2.1.21-macos-x86_64-konan.properties": {
+      "version": "2.1.21",
+      "buildPlatform": "macos:x86_64",
+      "archiveUrl": "https://repo1.maven.org/maven2/org/jetbrains/kotlin/kotlin-native-prebuilt/2.1.21/kotlin-native-prebuilt-2.1.21-macos-x86_64.tar.gz",
+      "archiveSha1": "a0ecf2e2fe502e3f71f700085dca5a16c89af725",
+      "konanPropertiesSha256": "04badd992a13dc0b07cf2eff804c72051883e1c5aab9da7e6f17d681f1f7f6d1"
+    },
+    "kotlin-native-prebuilt-2.1.21-windows-x86_64-konan.properties": {
+      "version": "2.1.21",
+      "buildPlatform": "windows:x86_64",
+      "archiveUrl": "https://repo1.maven.org/maven2/org/jetbrains/kotlin/kotlin-native-prebuilt/2.1.21/kotlin-native-prebuilt-2.1.21-windows-x86_64.zip",
+      "archiveSha1": "4e524342737f99ea0cb69ffdb4f8698fcc9ad7a3",
+      "konanPropertiesSha256": "925c7580023d2bcdda46ceffc80999aefafa7053232fc79d784bbc131008965c"
+    },
+    "kotlin-native-prebuilt-2.2.0-linux-x86_64-konan.properties": {
+      "version": "2.2.0",
+      "buildPlatform": "linux:x86_64",
+      "archiveUrl": "https://repo1.maven.org/maven2/org/jetbrains/kotlin/kotlin-native-prebuilt/2.2.0/kotlin-native-prebuilt-2.2.0-linux-x86_64.tar.gz",
+      "archiveSha1": "2ae2eb4a4321e1804542b8954d2c1bd7f44fc0f9",
+      "konanPropertiesSha256": "8d0d63c68b4316bb59d7f085acf3430f1fb47bbaeebf318aac0da33475b9d7d3"
+    },
+    "kotlin-native-prebuilt-2.2.0-macos-aarch64-konan.properties": {
+      "version": "2.2.0",
+      "buildPlatform": "macos:aarch64",
+      "archiveUrl": "https://repo1.maven.org/maven2/org/jetbrains/kotlin/kotlin-native-prebuilt/2.2.0/kotlin-native-prebuilt-2.2.0-macos-aarch64.tar.gz",
+      "archiveSha1": "742c0936b01815b983605b8763540034838da397",
+      "konanPropertiesSha256": "7049813e087c8ee0699bb19064faba4c48620f0d920f91d6014c65d8ff1d9c39"
+    },
+    "kotlin-native-prebuilt-2.2.0-macos-x86_64-konan.properties": {
+      "version": "2.2.0",
+      "buildPlatform": "macos:x86_64",
+      "archiveUrl": "https://repo1.maven.org/maven2/org/jetbrains/kotlin/kotlin-native-prebuilt/2.2.0/kotlin-native-prebuilt-2.2.0-macos-x86_64.tar.gz",
+      "archiveSha1": "8559bad0b4a55bdc5e72760b993e4d4d2c5a7cb8",
+      "konanPropertiesSha256": "bd19d8f457fdca6067fc733314712d5f4faa621617ea3ab1b6a954d5b9fb602b"
+    },
+    "kotlin-native-prebuilt-2.2.0-windows-x86_64-konan.properties": {
+      "version": "2.2.0",
+      "buildPlatform": "windows:x86_64",
+      "archiveUrl": "https://repo1.maven.org/maven2/org/jetbrains/kotlin/kotlin-native-prebuilt/2.2.0/kotlin-native-prebuilt-2.2.0-windows-x86_64.zip",
+      "archiveSha1": "0eaa08c706dc1bab966fd22ce71f9d3d941da35d",
+      "konanPropertiesSha256": "c5a5cc596c59fe3c1dc5820e9e8bf261902bf4f5c4e00ecec56f5c0fe3bf8291"
+    },
+    "kotlin-native-prebuilt-2.2.10-linux-x86_64-konan.properties": {
+      "version": "2.2.10",
+      "buildPlatform": "linux:x86_64",
+      "archiveUrl": "https://repo1.maven.org/maven2/org/jetbrains/kotlin/kotlin-native-prebuilt/2.2.10/kotlin-native-prebuilt-2.2.10-linux-x86_64.tar.gz",
+      "archiveSha1": "ad5391114469a412d3bd50d76e5f85e4f1e3899f",
+      "konanPropertiesSha256": "89e90f2c30f22ed7ca8e32267a49d91cfcc0bf85965ec7f96c665b85c363aa34"
+    },
+    "kotlin-native-prebuilt-2.2.10-macos-aarch64-konan.properties": {
+      "version": "2.2.10",
+      "buildPlatform": "macos:aarch64",
+      "archiveUrl": "https://repo1.maven.org/maven2/org/jetbrains/kotlin/kotlin-native-prebuilt/2.2.10/kotlin-native-prebuilt-2.2.10-macos-aarch64.tar.gz",
+      "archiveSha1": "39dd838932aa4134eaf6a64b665e97d03c6f05dd",
+      "konanPropertiesSha256": "ca13319827920ccfff49ec913114b6d221985b13af142fc3cb55ed9c85249368"
+    },
+    "kotlin-native-prebuilt-2.2.10-macos-x86_64-konan.properties": {
+      "version": "2.2.10",
+      "buildPlatform": "macos:x86_64",
+      "archiveUrl": "https://repo1.maven.org/maven2/org/jetbrains/kotlin/kotlin-native-prebuilt/2.2.10/kotlin-native-prebuilt-2.2.10-macos-x86_64.tar.gz",
+      "archiveSha1": "b76d134650367b03735b9393afbd8a488457b3be",
+      "konanPropertiesSha256": "0b172fdb518bdd284e081afe6e949eb632394aefc4420a3d47f8c2134b233d56"
+    },
+    "kotlin-native-prebuilt-2.2.10-windows-x86_64-konan.properties": {
+      "version": "2.2.10",
+      "buildPlatform": "windows:x86_64",
+      "archiveUrl": "https://repo1.maven.org/maven2/org/jetbrains/kotlin/kotlin-native-prebuilt/2.2.10/kotlin-native-prebuilt-2.2.10-windows-x86_64.zip",
+      "archiveSha1": "c165ac0b437b387461696a651b8e52a00bda7faf",
+      "konanPropertiesSha256": "81c51dbc79345fd7dcf32679ec8b28dc5fa59cffa9a334a618ddf340cedaa5ee"
+    },
+    "kotlin-native-prebuilt-2.2.20-linux-x86_64-konan.properties": {
+      "version": "2.2.20",
+      "buildPlatform": "linux:x86_64",
+      "archiveUrl": "https://repo1.maven.org/maven2/org/jetbrains/kotlin/kotlin-native-prebuilt/2.2.20/kotlin-native-prebuilt-2.2.20-linux-x86_64.tar.gz",
+      "archiveSha1": "3e27575d5295a664d4660f9d978ab14f2b5ead60",
+      "konanPropertiesSha256": "7fb96b62aea0cc767fe07b02de1e40b692669d421fcd889e666c1eaf131667a9"
+    },
+    "kotlin-native-prebuilt-2.2.20-macos-aarch64-konan.properties": {
+      "version": "2.2.20",
+      "buildPlatform": "macos:aarch64",
+      "archiveUrl": "https://repo1.maven.org/maven2/org/jetbrains/kotlin/kotlin-native-prebuilt/2.2.20/kotlin-native-prebuilt-2.2.20-macos-aarch64.tar.gz",
+      "archiveSha1": "e5d2f65c8bbce4dadef4b8da53a6cc62c9c8dd4e",
+      "konanPropertiesSha256": "179958a8a0504b932fddf26021ee14d1bb886aeff32f13bbb7aee7bc856967ce"
+    },
+    "kotlin-native-prebuilt-2.2.20-macos-x86_64-konan.properties": {
+      "version": "2.2.20",
+      "buildPlatform": "macos:x86_64",
+      "archiveUrl": "https://repo1.maven.org/maven2/org/jetbrains/kotlin/kotlin-native-prebuilt/2.2.20/kotlin-native-prebuilt-2.2.20-macos-x86_64.tar.gz",
+      "archiveSha1": "796d4da1d540a8927a1f6973f97b38243d235b77",
+      "konanPropertiesSha256": "e409dbd81afefce2021052e8e10ab7e5cffa48ae6874fb9b507b9664d7a850dd"
+    },
+    "kotlin-native-prebuilt-2.2.20-windows-x86_64-konan.properties": {
+      "version": "2.2.20",
+      "buildPlatform": "windows:x86_64",
+      "archiveUrl": "https://repo1.maven.org/maven2/org/jetbrains/kotlin/kotlin-native-prebuilt/2.2.20/kotlin-native-prebuilt-2.2.20-windows-x86_64.zip",
+      "archiveSha1": "66cf433a52ca5bb8332c1afcb6f9ed8aab360c21",
+      "konanPropertiesSha256": "c46a158583b7ec96cda976c1064ce91558d9d84ba06e55885460f44233f9be40"
+    },
+    "kotlin-native-prebuilt-2.2.21-linux-x86_64-konan.properties": {
+      "version": "2.2.21",
+      "buildPlatform": "linux:x86_64",
+      "archiveUrl": "https://repo1.maven.org/maven2/org/jetbrains/kotlin/kotlin-native-prebuilt/2.2.21/kotlin-native-prebuilt-2.2.21-linux-x86_64.tar.gz",
+      "archiveSha1": "8d85d3abc432928495aef8469c49cf4ae585c84a",
+      "konanPropertiesSha256": "2b4c770551c3e8618ff4abb8e25f88b60e48af58442cb83d224d2471e78e01c9"
+    },
+    "kotlin-native-prebuilt-2.2.21-macos-aarch64-konan.properties": {
+      "version": "2.2.21",
+      "buildPlatform": "macos:aarch64",
+      "archiveUrl": "https://repo1.maven.org/maven2/org/jetbrains/kotlin/kotlin-native-prebuilt/2.2.21/kotlin-native-prebuilt-2.2.21-macos-aarch64.tar.gz",
+      "archiveSha1": "bb6364b09350e1147fe7248d82e1b5398d41e6e1",
+      "konanPropertiesSha256": "ace966fbc93b18fe3bfbe38ddf3cf5a2eed1cfe2c57a30e2f84b2663041d783f"
+    },
+    "kotlin-native-prebuilt-2.2.21-macos-x86_64-konan.properties": {
+      "version": "2.2.21",
+      "buildPlatform": "macos:x86_64",
+      "archiveUrl": "https://repo1.maven.org/maven2/org/jetbrains/kotlin/kotlin-native-prebuilt/2.2.21/kotlin-native-prebuilt-2.2.21-macos-x86_64.tar.gz",
+      "archiveSha1": "7dbb2b2ac3f1a654b932b002929cf046aaa80bfb",
+      "konanPropertiesSha256": "da6e67b769a8053c95d4bec52152559049bfb884595c1c31d2dfec6c528fdfb2"
+    },
+    "kotlin-native-prebuilt-2.2.21-windows-x86_64-konan.properties": {
+      "version": "2.2.21",
+      "buildPlatform": "windows:x86_64",
+      "archiveUrl": "https://repo1.maven.org/maven2/org/jetbrains/kotlin/kotlin-native-prebuilt/2.2.21/kotlin-native-prebuilt-2.2.21-windows-x86_64.zip",
+      "archiveSha1": "9b23fefb8e89b51089cd9dc642696ae991362bd2",
+      "konanPropertiesSha256": "737f9ca4fae10a7b76fba1f8743a6733b69237842ceb89b478789a9636ca3a51"
+    },
+    "kotlin-native-prebuilt-2.3.0-linux-x86_64-konan.properties": {
+      "version": "2.3.0",
+      "buildPlatform": "linux:x86_64",
+      "archiveUrl": "https://repo1.maven.org/maven2/org/jetbrains/kotlin/kotlin-native-prebuilt/2.3.0/kotlin-native-prebuilt-2.3.0-linux-x86_64.tar.gz",
+      "archiveSha1": "658cfb3b0f03097e4699bf2540d3ab4c5f0e4e87",
+      "konanPropertiesSha256": "f3de8db8c3acf8708721d4c4ce98b0effc0cf6656e297c1bd75c573721e0eeb2"
+    },
+    "kotlin-native-prebuilt-2.3.0-macos-aarch64-konan.properties": {
+      "version": "2.3.0",
+      "buildPlatform": "macos:aarch64",
+      "archiveUrl": "https://repo1.maven.org/maven2/org/jetbrains/kotlin/kotlin-native-prebuilt/2.3.0/kotlin-native-prebuilt-2.3.0-macos-aarch64.tar.gz",
+      "archiveSha1": "2e38148098e057076e3e65d329a09f296ae3f3f8",
+      "konanPropertiesSha256": "f8d3fbbddf8f9423249bce70cdd89e40952ac7f69bda44d8921ff80c91187da2"
+    },
+    "kotlin-native-prebuilt-2.3.0-macos-x86_64-konan.properties": {
+      "version": "2.3.0",
+      "buildPlatform": "macos:x86_64",
+      "archiveUrl": "https://repo1.maven.org/maven2/org/jetbrains/kotlin/kotlin-native-prebuilt/2.3.0/kotlin-native-prebuilt-2.3.0-macos-x86_64.tar.gz",
+      "archiveSha1": "302d9a56a49089ba9c24da721e34f8982fa972f7",
+      "konanPropertiesSha256": "f4955afc5b8f2a16996fe38129093baf54ce97b72d5e0d4d7809ded3312bae03"
+    },
+    "kotlin-native-prebuilt-2.3.0-windows-x86_64-konan.properties": {
+      "version": "2.3.0",
+      "buildPlatform": "windows:x86_64",
+      "archiveUrl": "https://repo1.maven.org/maven2/org/jetbrains/kotlin/kotlin-native-prebuilt/2.3.0/kotlin-native-prebuilt-2.3.0-windows-x86_64.zip",
+      "archiveSha1": "faa620210df1edfc5e57cb914750c5028c2131a3",
+      "konanPropertiesSha256": "f357f076411a672dbfb78b2792b862a86dd8455d60e84c171cc6dedd986b947c"
+    },
+    "kotlin-native-prebuilt-2.3.10-linux-x86_64-konan.properties": {
+      "version": "2.3.10",
+      "buildPlatform": "linux:x86_64",
+      "archiveUrl": "https://repo1.maven.org/maven2/org/jetbrains/kotlin/kotlin-native-prebuilt/2.3.10/kotlin-native-prebuilt-2.3.10-linux-x86_64.tar.gz",
+      "archiveSha1": "3534c049aac71af61fa8518209fbae59c61c2d3d",
+      "konanPropertiesSha256": "d9a5082b2a595e5a8e2e72dbc3442a1038590887d0cd5288a49f7ae7647144aa"
+    },
+    "kotlin-native-prebuilt-2.3.10-macos-aarch64-konan.properties": {
+      "version": "2.3.10",
+      "buildPlatform": "macos:aarch64",
+      "archiveUrl": "https://repo1.maven.org/maven2/org/jetbrains/kotlin/kotlin-native-prebuilt/2.3.10/kotlin-native-prebuilt-2.3.10-macos-aarch64.tar.gz",
+      "archiveSha1": "f6b2a9b2efd5166706dfb5972f56616376271d6e",
+      "konanPropertiesSha256": "157924762db36c310f6281053a672d8b604c11471ccbb860084bdf5bd74a5a1f"
+    },
+    "kotlin-native-prebuilt-2.3.10-macos-x86_64-konan.properties": {
+      "version": "2.3.10",
+      "buildPlatform": "macos:x86_64",
+      "archiveUrl": "https://repo1.maven.org/maven2/org/jetbrains/kotlin/kotlin-native-prebuilt/2.3.10/kotlin-native-prebuilt-2.3.10-macos-x86_64.tar.gz",
+      "archiveSha1": "ad3e47f3bd4b7a612c1294d3aa2cf59cab8ffafd",
+      "konanPropertiesSha256": "bcf8ea93c3c9e8f5653ecf2277600fa9842d4cf2fe269925b1e3f5878756fd67"
+    },
+    "kotlin-native-prebuilt-2.3.10-windows-x86_64-konan.properties": {
+      "version": "2.3.10",
+      "buildPlatform": "windows:x86_64",
+      "archiveUrl": "https://repo1.maven.org/maven2/org/jetbrains/kotlin/kotlin-native-prebuilt/2.3.10/kotlin-native-prebuilt-2.3.10-windows-x86_64.zip",
+      "archiveSha1": "70eb8f8704fea7be32a81d3e6f638f4f73df682d",
+      "konanPropertiesSha256": "b377c7292a07601ee4076fdc67bb9b6b42f681c8cafc16a6f505c9d104761958"
+    },
+    "kotlin-native-prebuilt-2.3.20-linux-x86_64-konan.properties": {
+      "version": "2.3.20",
+      "buildPlatform": "linux:x86_64",
+      "archiveUrl": "https://repo1.maven.org/maven2/org/jetbrains/kotlin/kotlin-native-prebuilt/2.3.20/kotlin-native-prebuilt-2.3.20-linux-x86_64.tar.gz",
+      "archiveSha1": "5c94f1442154775c0226a5bdb06a5b063f1af96c",
+      "konanPropertiesSha256": "2bc51a9d54cb1afcd20f02d21b150f95e200fa2870fe45f04a2385da4c50da40"
+    },
+    "kotlin-native-prebuilt-2.3.20-macos-aarch64-konan.properties": {
+      "version": "2.3.20",
+      "buildPlatform": "macos:aarch64",
+      "archiveUrl": "https://repo1.maven.org/maven2/org/jetbrains/kotlin/kotlin-native-prebuilt/2.3.20/kotlin-native-prebuilt-2.3.20-macos-aarch64.tar.gz",
+      "archiveSha1": "cbcaa61c5046eef17636eca72ea21b43516f7f59",
+      "konanPropertiesSha256": "adcfe6e8ab535eea02a23f6dd2e1739020ef700fa44011d62be7337d95234cdc"
+    },
+    "kotlin-native-prebuilt-2.3.20-macos-x86_64-konan.properties": {
+      "version": "2.3.20",
+      "buildPlatform": "macos:x86_64",
+      "archiveUrl": "https://repo1.maven.org/maven2/org/jetbrains/kotlin/kotlin-native-prebuilt/2.3.20/kotlin-native-prebuilt-2.3.20-macos-x86_64.tar.gz",
+      "archiveSha1": "2382c1d050b55601a825d60fd7506a8ca81f60b8",
+      "konanPropertiesSha256": "adaa0320e8f92c2f842a5460b92b525a64c7bfa02f2687124b3b4c8b3175a48f"
+    },
+    "kotlin-native-prebuilt-2.3.20-windows-x86_64-konan.properties": {
+      "version": "2.3.20",
+      "buildPlatform": "windows:x86_64",
+      "archiveUrl": "https://repo1.maven.org/maven2/org/jetbrains/kotlin/kotlin-native-prebuilt/2.3.20/kotlin-native-prebuilt-2.3.20-windows-x86_64.zip",
+      "archiveSha1": "dbefa04f279de9b172f9077cac28c59dab0f0ad8",
+      "konanPropertiesSha256": "882887d06f0e37891aeddf2fe29b593046c21d3065d47b5a4958b2f2733ee990"
+    },
+    "kotlin-native-prebuilt-2.3.21-linux-x86_64-konan.properties": {
+      "version": "2.3.21",
+      "buildPlatform": "linux:x86_64",
+      "archiveUrl": "https://repo1.maven.org/maven2/org/jetbrains/kotlin/kotlin-native-prebuilt/2.3.21/kotlin-native-prebuilt-2.3.21-linux-x86_64.tar.gz",
+      "archiveSha1": "f80659a1cf85c3f7fd226f4dcb7dca9e1a13b222",
+      "konanPropertiesSha256": "231cd511f356b22be28745c815b52bb696910aa4f615bd78d3baa55e0d0694bf"
+    },
+    "kotlin-native-prebuilt-2.3.21-macos-aarch64-konan.properties": {
+      "version": "2.3.21",
+      "buildPlatform": "macos:aarch64",
+      "archiveUrl": "https://repo1.maven.org/maven2/org/jetbrains/kotlin/kotlin-native-prebuilt/2.3.21/kotlin-native-prebuilt-2.3.21-macos-aarch64.tar.gz",
+      "archiveSha1": "c557c413016b263592b053226bb6a69f7b31d5b4",
+      "konanPropertiesSha256": "f4cb75382cfdf523c973c6606ebee2b538e03a469ed8ffde6fc5cb70e5b9497b"
+    },
+    "kotlin-native-prebuilt-2.3.21-macos-x86_64-konan.properties": {
+      "version": "2.3.21",
+      "buildPlatform": "macos:x86_64",
+      "archiveUrl": "https://repo1.maven.org/maven2/org/jetbrains/kotlin/kotlin-native-prebuilt/2.3.21/kotlin-native-prebuilt-2.3.21-macos-x86_64.tar.gz",
+      "archiveSha1": "5eca963de78096483b6359da95ac95b09f11457b",
+      "konanPropertiesSha256": "2db61e8b255fcdd7fdb17a07239f57723ef487dd401e24ceb8f4d42368967a68"
+    },
+    "kotlin-native-prebuilt-2.3.21-windows-x86_64-konan.properties": {
+      "version": "2.3.21",
+      "buildPlatform": "windows:x86_64",
+      "archiveUrl": "https://repo1.maven.org/maven2/org/jetbrains/kotlin/kotlin-native-prebuilt/2.3.21/kotlin-native-prebuilt-2.3.21-windows-x86_64.zip",
+      "archiveSha1": "fa0649fdc6ed6e996687d0c7e7840281e7116210",
+      "konanPropertiesSha256": "826cf3fc6a192cef0e6802c2e25af1df7e2775f2624c96457ae5788c776f2f21"
+    },
+    "kotlin-native-prebuilt-2.4.0-linux-x86_64-konan.properties": {
+      "version": "2.4.0",
+      "buildPlatform": "linux:x86_64",
+      "archiveUrl": "https://repo1.maven.org/maven2/org/jetbrains/kotlin/kotlin-native-prebuilt/2.4.0/kotlin-native-prebuilt-2.4.0-linux-x86_64.tar.gz",
+      "archiveSha1": "97fc6aeac179c90f0fdff473d49f74d6a7c8b45b",
+      "konanPropertiesSha256": "e213253fb04ab493d46f0e8e96c95f89b2c770ee12a834fc300943c4cd3dd4cb"
+    },
+    "kotlin-native-prebuilt-2.4.0-macos-aarch64-konan.properties": {
+      "version": "2.4.0",
+      "buildPlatform": "macos:aarch64",
+      "archiveUrl": "https://repo1.maven.org/maven2/org/jetbrains/kotlin/kotlin-native-prebuilt/2.4.0/kotlin-native-prebuilt-2.4.0-macos-aarch64.tar.gz",
+      "archiveSha1": "6c08dcccd69f686a736130b3ff2c985d2dbd7968",
+      "konanPropertiesSha256": "53d11b12c2de2301bcc2cb440b8e2b9a48fa4e96f0ccf418da856701f72c364e"
+    },
+    "kotlin-native-prebuilt-2.4.0-macos-x86_64-konan.properties": {
+      "version": "2.4.0",
+      "buildPlatform": "macos:x86_64",
+      "archiveUrl": "https://repo1.maven.org/maven2/org/jetbrains/kotlin/kotlin-native-prebuilt/2.4.0/kotlin-native-prebuilt-2.4.0-macos-x86_64.tar.gz",
+      "archiveSha1": "51d6ce4ffe54cc9ab5d960545c86cc26e9d1bff9",
+      "konanPropertiesSha256": "a3d77d85b63273103094884142f75036e61d24f83f9dc8417e801f8c23f6ed3d"
+    },
+    "kotlin-native-prebuilt-2.4.0-windows-x86_64-konan.properties": {
+      "version": "2.4.0",
+      "buildPlatform": "windows:x86_64",
+      "archiveUrl": "https://repo1.maven.org/maven2/org/jetbrains/kotlin/kotlin-native-prebuilt/2.4.0/kotlin-native-prebuilt-2.4.0-windows-x86_64.zip",
+      "archiveSha1": "f8890a0b89e39d0325409fdff62bebf97a1d819b",
+      "konanPropertiesSha256": "983bef2684ec7dd5903d8cdd8a5e164b8e98213b763afe9296210cdcb47ef9ab"
+    },
+    "kotlin-native-prebuilt-2.4.10-linux-x86_64-konan.properties": {
+      "version": "2.4.10",
+      "buildPlatform": "linux:x86_64",
+      "archiveUrl": "https://repo1.maven.org/maven2/org/jetbrains/kotlin/kotlin-native-prebuilt/2.4.10/kotlin-native-prebuilt-2.4.10-linux-x86_64.tar.gz",
+      "archiveSha1": "5b439b7550031d5da7ca0861f08413042fd7ea8f",
+      "konanPropertiesSha256": "17f1b3193dce6dca81fc495e71493b8afd43ba7d712fc2cf8dbd33e675637f50"
+    },
+    "kotlin-native-prebuilt-2.4.10-macos-aarch64-konan.properties": {
+      "version": "2.4.10",
+      "buildPlatform": "macos:aarch64",
+      "archiveUrl": "https://repo1.maven.org/maven2/org/jetbrains/kotlin/kotlin-native-prebuilt/2.4.10/kotlin-native-prebuilt-2.4.10-macos-aarch64.tar.gz",
+      "archiveSha1": "319dde95d0f07bd742f3964ae9db0c4a1895d39f",
+      "konanPropertiesSha256": "75d0de82f195a68f4598a14cdb82c5ed24f390ebd7b018db630016b9663cf3ac"
+    },
+    "kotlin-native-prebuilt-2.4.10-macos-x86_64-konan.properties": {
+      "version": "2.4.10",
+      "buildPlatform": "macos:x86_64",
+      "archiveUrl": "https://repo1.maven.org/maven2/org/jetbrains/kotlin/kotlin-native-prebuilt/2.4.10/kotlin-native-prebuilt-2.4.10-macos-x86_64.tar.gz",
+      "archiveSha1": "11e2931f8e43dc63ff6b08900ec0f5680a43f00b",
+      "konanPropertiesSha256": "42d6fa41b492184297e3616d2af8f242cc007cd47c6ea5d51a9482428cf849bc"
+    },
+    "kotlin-native-prebuilt-2.4.10-windows-x86_64-konan.properties": {
+      "version": "2.4.10",
+      "buildPlatform": "windows:x86_64",
+      "archiveUrl": "https://repo1.maven.org/maven2/org/jetbrains/kotlin/kotlin-native-prebuilt/2.4.10/kotlin-native-prebuilt-2.4.10-windows-x86_64.zip",
+      "archiveSha1": "bf2ddeca4dabae60438a959becb956dc0c9a511c",
+      "konanPropertiesSha256": "f3d5c426187b121f3dbef054630cbbd2eb0a31805206e648b18d2caf3e979149"
+    },
+    "kotlin-native-prebuilt-2.4.20-linux-x86_64-konan.properties": {
+      "version": "2.4.20",
+      "buildPlatform": "linux:x86_64",
+      "archiveUrl": "https://repo1.maven.org/maven2/org/jetbrains/kotlin/kotlin-native-prebuilt/2.4.20/kotlin-native-prebuilt-2.4.20-linux-x86_64.tar.gz",
+      "archiveSha1": "78a5ed0c015349c9e624be6041456f6a578b5556",
+      "konanPropertiesSha256": "a0bfd2162d8f9cad8cfc6493813b4a1aa42dd2912fe6683e60b94adcb08c9c7a"
+    },
+    "kotlin-native-prebuilt-2.4.20-macos-aarch64-konan.properties": {
+      "version": "2.4.20",
+      "buildPlatform": "macos:aarch64",
+      "archiveUrl": "https://repo1.maven.org/maven2/org/jetbrains/kotlin/kotlin-native-prebuilt/2.4.20/kotlin-native-prebuilt-2.4.20-macos-aarch64.tar.gz",
+      "archiveSha1": "ecf599768b3431a77ab46924559f497e37f52778",
+      "konanPropertiesSha256": "f8a095afdc2b1fa052238c040562c254c36d7ce455a40a61cbf8065063ef4a4d"
+    },
+    "kotlin-native-prebuilt-2.4.20-macos-x86_64-konan.properties": {
+      "version": "2.4.20",
+      "buildPlatform": "macos:x86_64",
+      "archiveUrl": "https://repo1.maven.org/maven2/org/jetbrains/kotlin/kotlin-native-prebuilt/2.4.20/kotlin-native-prebuilt-2.4.20-macos-x86_64.tar.gz",
+      "archiveSha1": "eec5975885f9d9d6a367dbf2abc6e70bad0a62ce",
+      "konanPropertiesSha256": "9997e77d3dd359b49e0bb96ba120f385b06a5d0dbc26c11c9e182076e7705de2"
+    },
+    "kotlin-native-prebuilt-2.4.20-windows-x86_64-konan.properties": {
+      "version": "2.4.20",
+      "buildPlatform": "windows:x86_64",
+      "archiveUrl": "https://repo1.maven.org/maven2/org/jetbrains/kotlin/kotlin-native-prebuilt/2.4.20/kotlin-native-prebuilt-2.4.20-windows-x86_64.zip",
+      "archiveSha1": "311af1a4682249f078687884186e97f70318413c",
+      "konanPropertiesSha256": "3af7b8c7afa93ced8ebea26acb7fd7da27de69f378c8017738fcdc3a2526fccd"
+    },
+    "kotlin-native-prebuilt-2.4.21-linux-x86_64-konan.properties": {
+      "version": "2.4.21",
+      "buildPlatform": "linux:x86_64",
+      "archiveUrl": "https://repo1.maven.org/maven2/org/jetbrains/kotlin/kotlin-native-prebuilt/2.4.21/kotlin-native-prebuilt-2.4.21-linux-x86_64.tar.gz",
+      "archiveSha1": "1a251e9aa2b2e5ab30df1304ce648c74b82aa14e",
+      "konanPropertiesSha256": "059bf3029ea2e534d7f73fa537a7843ceeb3d8b9288643912d6c80b493aa88a7"
+    },
+    "kotlin-native-prebuilt-2.4.21-macos-aarch64-konan.properties": {
+      "version": "2.4.21",
+      "buildPlatform": "macos:aarch64",
+      "archiveUrl": "https://repo1.maven.org/maven2/org/jetbrains/kotlin/kotlin-native-prebuilt/2.4.21/kotlin-native-prebuilt-2.4.21-macos-aarch64.tar.gz",
+      "archiveSha1": "bfa7a92e6654ac8f060648a2937ec08f8d4b1c49",
+      "konanPropertiesSha256": "78435163bda2a45c45d065b4893271a46572e0a337e292a3bcf2f0162679f8ae"
+    },
+    "kotlin-native-prebuilt-2.4.21-macos-x86_64-konan.properties": {
+      "version": "2.4.21",
+      "buildPlatform": "macos:x86_64",
+      "archiveUrl": "https://repo1.maven.org/maven2/org/jetbrains/kotlin/kotlin-native-prebuilt/2.4.21/kotlin-native-prebuilt-2.4.21-macos-x86_64.tar.gz",
+      "archiveSha1": "f53782a7f9f14781ded69677b7aad35feec458da",
+      "konanPropertiesSha256": "5a64fecb9ef41a9b5b35ffb26c1c7d5f586b4fc5bb7ee12d96699c286f15f3ef"
+    },
+    "kotlin-native-prebuilt-2.4.21-windows-x86_64-konan.properties": {
+      "version": "2.4.21",
+      "buildPlatform": "windows:x86_64",
+      "archiveUrl": "https://repo1.maven.org/maven2/org/jetbrains/kotlin/kotlin-native-prebuilt/2.4.21/kotlin-native-prebuilt-2.4.21-windows-x86_64.zip",
+      "archiveSha1": "f5acc2e356f0379cf695d021f38f75e2c5ecc663",
+      "konanPropertiesSha256": "ff251706e2fddf718913db11e7632ca495cc31f197c60d65558ff2957a0610cd"
+    },
+    "kotlin-native-prebuilt-2.5.0-Beta2-linux-x86_64-konan.properties": {
+      "version": "2.5.0-Beta2",
+      "buildPlatform": "linux:x86_64",
+      "archiveUrl": "https://repo1.maven.org/maven2/org/jetbrains/kotlin/kotlin-native-prebuilt/2.5.0-Beta2/kotlin-native-prebuilt-2.5.0-Beta2-linux-x86_64.tar.gz",
+      "archiveSha1": "3dc19d74d15654b82c99c70dfc803a49f7b72251",
+      "konanPropertiesSha256": "ceac36a6609315fe7294d4c5a50c99c78b8e7541d1baaba73bd39bb5eb0e31e3"
+    },
+    "kotlin-native-prebuilt-2.5.0-Beta2-macos-aarch64-konan.properties": {
+      "version": "2.5.0-Beta2",
+      "buildPlatform": "macos:aarch64",
+      "archiveUrl": "https://repo1.maven.org/maven2/org/jetbrains/kotlin/kotlin-native-prebuilt/2.5.0-Beta2/kotlin-native-prebuilt-2.5.0-Beta2-macos-aarch64.tar.gz",
+      "archiveSha1": "d4d83e1f85c1761a787db563daea5ff068cde71e",
+      "konanPropertiesSha256": "4fc2a2f66d270afbdb227e19e4c959e613529f44a48ad4a720650fdd7b1914d3"
+    },
+    "kotlin-native-prebuilt-2.5.0-Beta2-windows-x86_64-konan.properties": {
+      "version": "2.5.0-Beta2",
+      "buildPlatform": "windows:x86_64",
+      "archiveUrl": "https://repo1.maven.org/maven2/org/jetbrains/kotlin/kotlin-native-prebuilt/2.5.0-Beta2/kotlin-native-prebuilt-2.5.0-Beta2-windows-x86_64.zip",
+      "archiveSha1": "1bfb4909669d9960b41d7a7d9547d82f62cca939",
+      "konanPropertiesSha256": "52bc2c8b5466d59407293a1fadecd86461d1ce5415f1448b7b856ceb0e715cd5"
+    }
+  }
+}

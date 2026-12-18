@@ -2,13 +2,16 @@ package dev.adamko.kntoolchain.tools
 
 import dev.adamko.kntoolchain.tools.internal.BuildConstants
 import dev.adamko.kntoolchain.tools.internal.KotlinNativePrebuiltDataSource
+import dev.adamko.kntoolchain.tools.internal.MAVEN_CENTRAL_URL
+import dev.adamko.kntoolchain.tools.internal.datamodel.KnpArchive
 import dev.adamko.kntoolchain.tools.internal.datamodel.KotlinNativePrebuiltData
-import dev.adamko.kntoolchain.tools.internal.registerKnpDistributionResolver
 import dev.adamko.kntoolchain.tools.internal.utils.isCi
 import dev.adamko.kntoolchain.tools.internal.utils.not
 import dev.adamko.kntoolchain.tools.tasks.KnpDataGenTask
 import dev.adamko.kntoolchain.tools.tasks.KnpDataSyncTask
+import dev.adamko.kntoolchain.tools.tasks.KonanDependenciesReportSyncTask
 import dev.adamko.kntoolchain.tools.tasks.KonanDependenciesReportTask
+import dev.adamko.kntoolchain.tools.tasks.KonanPropertiesDownloadTask
 import javax.inject.Inject
 import org.gradle.api.NamedDomainObjectProvider
 import org.gradle.api.Plugin
@@ -17,7 +20,6 @@ import org.gradle.api.artifacts.DependencyScopeConfiguration
 import org.gradle.api.artifacts.ResolvableConfiguration
 import org.gradle.api.attributes.Usage.JAVA_RUNTIME
 import org.gradle.api.attributes.Usage.USAGE_ATTRIBUTE
-import org.gradle.api.file.FileCollection
 import org.gradle.api.file.ProjectLayout
 import org.gradle.api.logging.Logger
 import org.gradle.api.logging.Logging
@@ -48,23 +50,35 @@ internal constructor(
         spec.parameters.knpVariantsDataFile.set(knpDataExt.knpVariantsDataFile)
       }
 
-    val allKonanDistributions: FileCollection =
-      collectKonanDistributions(
+    val konanPropertiesDownloadTask =
+      registerKonanPropertiesDownloadTask(
         project = project,
+        knpDataExt = knpDataExt,
         kotlinNativePrebuiltData = kotlinNativePrebuiltData,
       )
+
+    registerKonanPropertiesSyncTask(
+      project = project,
+      knpDataExt = knpDataExt,
+      konanPropertiesDownloadTask = konanPropertiesDownloadTask,
+    )
 
     val konanDependenciesReportTask =
       registerKonanDependenciesReportTask(
         project = project,
-        knpDataExt = knpDataExt,
-        allKonanDistributions = allKonanDistributions,
+        konanPropertiesDownloadTask = konanPropertiesDownloadTask,
       )
+
+    registerKonanDependenciesReportSyncTask(
+      project = project,
+      knpDataExt = knpDataExt,
+      konanDependenciesReportTask = konanDependenciesReportTask,
+    )
 
     val knpDataGenTask =
       registerKnpDataGenTask(
         project = project,
-        konanDependenciesReportTask = konanDependenciesReportTask,
+        knpDataExt = knpDataExt,
       )
 
     registerKnpDataSyncTask(
@@ -80,7 +94,6 @@ internal constructor(
 
     configureTaskConventions(
       project = project,
-      knpDataExt = knpDataExt,
       konanDependenciesReportTaskClasspathResolver = konanDependenciesReportTaskClasspathResolver,
     )
   }
@@ -128,48 +141,77 @@ internal constructor(
     }
   }
 
-  /**
-   * Find all kotlin-native-prebuilt distributions, described in [KotlinNativePrebuiltData].
-   *
-   * Registers dependency resolvers for each version - see [registerKnpDistributionResolver].
-   */
-  private fun collectKonanDistributions(
-    project: Project,
-    kotlinNativePrebuiltData: Provider<KotlinNativePrebuiltData>,
-  ): FileCollection {
-    val allKonanDistributions = objects.fileCollection()
+  //region TASKS
 
-    kotlinNativePrebuiltData.get().data.forEach { (kotlinVersion, variants) ->
-      logger.info("[${project.path}] registering dependency resolvers for $kotlinVersion variants: $variants")
-      val konanDist = registerKnpDistributionResolver(project, kotlinVersion, variants)
-      allKonanDistributions.from(konanDist)
+  private fun registerKonanPropertiesDownloadTask(
+    project: Project,
+    knpDataExt: KnpDatagenExtension,
+    kotlinNativePrebuiltData: Provider<KotlinNativePrebuiltData>,
+  ): TaskProvider<KonanPropertiesDownloadTask> {
+    val archives = kotlinNativePrebuiltData.map { data ->
+      val encodedArchives = data.data.flatMap { (kotlinVersion, variants) ->
+        variants.map { variant ->
+          val archive = KnpArchive(
+            version = kotlinVersion.toString(),
+            classifier = variant.classifier,
+            archiveType = variant.archiveType,
+          )
+          archive.encode()
+        }
+      }
+      // Sort, so the task input doesn't depend on the iteration order of the data.
+      encodedArchives.sorted()
     }
 
-    return allKonanDistributions
+    return project.tasks.register("konanPropertiesDownload", KonanPropertiesDownloadTask::class) { task ->
+      task.archives.convention(archives)
+      task.committedDir.convention(knpDataExt.konanPropertiesDir)
+      task.mavenRepositoryUrl.convention(MAVEN_CENTRAL_URL)
+      task.outputDir.convention(layout.buildDirectory.dir("generated/konan-properties"))
+    }
   }
 
-  //region TASKS
+  private fun registerKonanPropertiesSyncTask(
+    project: Project,
+    knpDataExt: KnpDatagenExtension,
+    konanPropertiesDownloadTask: TaskProvider<KonanPropertiesDownloadTask>,
+  ) {
+    project.tasks.register("konanPropertiesSync", KnpDataSyncTask::class) { task ->
+      task.generatedDataDir.convention(konanPropertiesDownloadTask.flatMap { it.outputDir })
+      task.committedDataDir.convention(knpDataExt.konanPropertiesDir)
+      task.allowUpdate.convention(knpDataExt.allowUpdate)
+    }
+  }
 
   private fun registerKonanDependenciesReportTask(
     project: Project,
-    knpDataExt: KnpDatagenExtension,
-    allKonanDistributions: FileCollection,
+    konanPropertiesDownloadTask: TaskProvider<KonanPropertiesDownloadTask>,
   ): TaskProvider<KonanDependenciesReportTask> {
     return project.tasks.register("konanDependenciesReport", KonanDependenciesReportTask::class) { task ->
-      task.konanDistributions.from(allKonanDistributions)
-      task.reportFile.convention(knpDataExt.konanDependenciesReportFile)
+      task.konanPropertiesDir.convention(konanPropertiesDownloadTask.flatMap { it.outputDir })
+      task.reportFile.convention(layout.buildDirectory.file("generated/konan-dependencies-report/KonanDependenciesReport.json"))
+    }
+  }
+
+  private fun registerKonanDependenciesReportSyncTask(
+    project: Project,
+    knpDataExt: KnpDatagenExtension,
+    konanDependenciesReportTask: TaskProvider<KonanDependenciesReportTask>,
+  ) {
+    project.tasks.register("konanDependenciesReportSync", KonanDependenciesReportSyncTask::class) { task ->
+      task.generatedReportFile.convention(konanDependenciesReportTask.flatMap { it.reportFile })
+      task.committedReportFile.convention(knpDataExt.konanDependenciesReportFile)
+      task.allowUpdate.convention(knpDataExt.allowUpdate)
     }
   }
 
   private fun registerKnpDataGenTask(
     project: Project,
-    konanDependenciesReportTask: TaskProvider<KonanDependenciesReportTask>,
+    knpDataExt: KnpDatagenExtension,
   ): TaskProvider<KnpDataGenTask> {
     return project.tasks.register("knpDataGen", KnpDataGenTask::class) { task ->
       task.outputDir.convention(layout.buildDirectory.dir("generated/knp-data"))
-      task.konanDependenciesReportFile.convention(
-        konanDependenciesReportTask.flatMap { it.reportFile }
-      )
+      task.konanDependenciesReportFile.convention(knpDataExt.konanDependenciesReportFile)
     }
   }
 
@@ -187,15 +229,17 @@ internal constructor(
 
   private fun configureTaskConventions(
     project: Project,
-    knpDataExt: KnpDatagenExtension,
     konanDependenciesReportTaskClasspathResolver: NamedDomainObjectProvider<@Suppress("UnstableApiUsage") ResolvableConfiguration>,
   ) {
     project.tasks.withType<KonanDependenciesReportTask>().configureEach { task ->
       task.group = KNP_DATA_GEN_TASK_GROUP
       task.workerClasspath.from(konanDependenciesReportTaskClasspathResolver)
-      task.onlyIf("regenerate is enabled") { _ ->
-        knpDataExt.regenerateData.get()
-      }
+    }
+    project.tasks.withType<KonanDependenciesReportSyncTask>().configureEach {
+      it.group = KNP_DATA_GEN_TASK_GROUP
+    }
+    project.tasks.withType<KonanPropertiesDownloadTask>().configureEach {
+      it.group = KNP_DATA_GEN_TASK_GROUP
     }
     project.tasks.withType<KnpDataGenTask>().configureEach {
       it.group = KNP_DATA_GEN_TASK_GROUP

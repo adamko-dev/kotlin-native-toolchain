@@ -612,42 +612,16 @@ private fun createKnpDependency() {
       line(" * For example, when building on macOS and targeting Linux a `gcc` dependency is required.")
       line(" */")
       block("data class KnpDependency internal constructor(", ") : JavaIoSerializable {") {
-        line("val coord: String,")
-        line("val artifact: String? = null,")
+        line("/** The URL that [path] is relative to, e.g. `https://download.jetbrains.com/kotlin/native/`. */")
+        line("val baseUrl: String,")
+        line("/** The path of the dependency archive, relative to [baseUrl], e.g. `libffi-3.2.1-2-linux-x86-64.tar.gz`. */")
+        line("val path: String,")
       }
       block("", "}") {
-
         line()
-        line("val group: String")
-        line("val module: String")
-        line("val version: String")
-        line("val classifier: String?")
-        line("val extension: String")
-
-        line()
-        block("init {", "}") {
-          line("val match = coordRegex.matchEntire(coord)")
-          line($$"""  ?: error("Invalid dependency notation: $coord")""")
-          line("""group = match.groups["group"]?.value""")
-          line($$"""  ?: error("Missing 'group' in dependency notation: $coord")""")
-          line("""module = match.groups["module"]?.value""")
-          line($$"""  ?: error("Missing 'module' in dependency notation: $coord")""")
-          line("""version = match.groups["version"]?.value""")
-          line($$"""  ?: error("Missing 'version' in dependency notation: $coord")""")
-          line("""classifier = match.groups["classifier"]?.value // Optional, can be null""")
-          line("""extension = match.groups["extension"]?.value""")
-          line($$"""  ?: error("Missing 'extension' in dependency notation: $coord")""")
-        }
-        line()
-        block("companion object {", "}") {
-          line("private val coordRegex: Regex =")
-          line(buildString {
-            append("  ")
-            append("Regex(\"\"\"")
-            append("(?<group>[^:]+):(?<module>[^:]+):(?<version>[^:@]+)(?::(?<classifier>[^@]+))?@(?<extension>[.a-z]+)")
-            append("\"\"\")")
-          })
-        }
+        line("/** The download URL of the dependency archive. */")
+        line("val url: String")
+        line("  get() = baseUrl + path")
       }
     }
   )
@@ -666,21 +640,21 @@ private fun createKnpDependency() {
  * ```toml
  * # comment
  * format = 1
- * kotlinVersion = "2.1.0"
- *
- * [artifacts]
- * "kotlin.native.resources.llvm:16.0.0-x86_64-linux:80@tar.gz" = "llvm-16.0.0-x86_64-linux-essentials"
+ * kotlinVersion = "2.3.0"
+ * baseUrl = "https://download.jetbrains.com/kotlin/native/"
  *
  * [linux-x86_64]
  * android_arm32 = [
- *   "kotlin.native:target-sysroot:1:android_ndk@tar.gz",
- *   "kotlin.native.resources.llvm:16.0.0-x86_64-linux:80@tar.gz",
+ *   "target-sysroot-1-android_ndk.tar.gz",
+ *   "resources/llvm/19-x86_64-linux/llvm-19-x86_64-linux-essentials-103.tar.gz",
  * ]
  * android_arm64 = { sameAs = "android_arm32" }
  *
  * [macos-aarch64]
  * ...
  * ```
+ *
+ * The data is independent of any build tool.
  *
  * The files are valid TOML.
  * `parseKnDependencyData()` only supports the subset written by this generator:
@@ -693,19 +667,17 @@ private fun createKnpDependency() {
  *
  * - `format = <format version>`. The current format version is `1`.
  * - `kotlinVersion = "<version>"`, the Kotlin version the data is for (the same as in the file name).
- *
- * ### `[artifacts]`
- *
- * Optional. Maps dependency coordinates to the name of the downloaded file, if it differs from the module name.
+ * - `baseUrl = "<url>"`, the URL that dependency paths are relative to. It always ends with `/`.
  *
  * ### Build platforms
  *
  * One table per build platform, named `<os family>-<os arch>`, e.g. `[linux-x86_64]`.
- * A build platform that has no table has no data for that version.
+ * A build platform that has no table is not supported by that Kotlin version.
  *
- * Each compile target (e.g. `android_arm32`) is a key, with a value that is either:
- * - an array: the dependency coordinates, in Gradle dependency notation,
- *   `group:module:version[:classifier]@extension`.
+ * Each compile target (e.g. `android_arm32`) supported by the build platform is a key.
+ * A compile target that has no key is not supported by that build platform.
+ * The value is either:
+ * - an array: the paths of the dependency archives, relative to `baseUrl`.
  * - an inline table `{ sameAs = "<compile target>" }`: another compile target in the same build platform,
  *   with the same dependencies. The inline table allows more options to be added in the future.
  *
@@ -713,6 +685,26 @@ private fun createKnpDependency() {
  *
  * The generator uses `sameAs` whenever an entry has the same dependencies as an earlier entry.
  * Build platforms and compile targets are sorted by name.
+ *
+ * ### Dependencies
+ *
+ * The download URL of a dependency is `baseUrl` + path,
+ * e.g. `https://download.jetbrains.com/kotlin/native/target-sysroot-1-android_ndk.tar.gz`.
+ *
+ * The archive type is the file extension, `.tar.gz` or `.zip`.
+ * The file name without the extension is the name Kotlin/Native uses for the dependency,
+ * e.g. in `~/.konan/dependencies/target-sysroot-1-android_ndk/`.
+ *
+ * ### Mirrors
+ *
+ * A mirror of `baseUrl` must use the same paths.
+ * To download from a mirror, replace `baseUrl` with the URL of the mirror.
+ *
+ * ### Compatibility
+ *
+ * Consumers must ignore unknown keys in the root table and in inline tables,
+ * so that new keys can be added without changing `format`.
+ * `format` only changes if the meaning of existing keys changes.
  */
 context(ctx: Context)
 private fun createKnDependencyDataResource() {
@@ -724,18 +716,13 @@ private fun createKnDependencyDataResource() {
       .groupBy { "${it.buildPlatform.osFamily}-${it.buildPlatform.osArch}" }
       .toSortedMap()
 
-    /** The downloaded file name of each dependency, if it differs from the module name. */
-    val artifacts = versionEntries
-      .flatMap { it.dependencies }
-      .groupBy({ it.coords() }, { it.artifact })
-      .filterValues { it.filterNotNull().isNotEmpty() }
-      .mapValues { (coords, artifacts) ->
-        artifacts.distinct().singleOrNull()
-          ?: error("Dependency $coords for version $version has conflicting artifacts $artifacts")
-      }
-      .toSortedMap()
+    // The data has one base URL per version, so every build platform must use the same base URL.
+    val dependenciesUrls = versionEntries.map { it.dependenciesUrl }.distinct()
+    val dependenciesUrl = dependenciesUrls.singleOrNull()
+      ?: error("Version $version has different dependenciesUrl values for different build platforms: $dependenciesUrls")
+    val baseUrl = dependenciesUrl.removeSuffix("/") + "/"
 
-    val data = generateData(version, entriesByBuildPlatform, artifacts)
+    val data = generateData(version, baseUrl, entriesByBuildPlatform)
 
     dataDir.resolve("knpdeps-$version.toml").writeText(data, Charsets.UTF_8)
   }
@@ -744,30 +731,31 @@ private fun createKnDependencyDataResource() {
 
 private fun generateData(
   version: String,
+  baseUrl: String,
   entriesByBuildPlatform: SortedMap<String, List<KotlinVersionTargetDependencies>>,
-  artifacts: SortedMap<String, String>
 ): String {
 
   fun tomlString(value: String): String = "\"$value\""
+
+  /** Convert a download URL to a path relative to [baseUrl]. */
+  fun dependencyPath(url: String): String {
+    require(url.startsWith(baseUrl)) {
+      "Dependency URL $url for version $version must start with $baseUrl"
+    }
+    return url.removePrefix(baseUrl)
+  }
 
   return buildStringBlock {
     line("# Kotlin/Native $version dependency data.")
     line("format = 1")
     line("kotlinVersion = ${tomlString(version)}")
-
-    if (artifacts.isNotEmpty()) {
-      line()
-      line("[artifacts]")
-      artifacts.forEach { (coords, artifact) ->
-        line("${tomlString(coords)} = ${tomlString(artifact)}")
-      }
-    }
+    line("baseUrl = ${tomlString(baseUrl)}")
 
     entriesByBuildPlatform.forEach { (buildPlatform, platformEntries) ->
       val entries = platformEntries.sortedBy { it.targetPlatform }
 
       /** Map each distinct set of dependencies to the compile target of the first entry that uses it. */
-      val firstEntryTargets = mutableMapOf<Set<KotlinVersionTargetDependencies.Coordinates>, String>()
+      val firstEntryTargets = mutableMapOf<Set<String>, String>()
 
       line()
       line("[$buildPlatform]")
@@ -782,7 +770,7 @@ private fun generateData(
         } else {
           block("$target = [", "]") {
             entry.dependencies.forEach { dep ->
-              line("${tomlString(dep.coords())},")
+              line("${tomlString(dependencyPath(dep))},")
             }
           }
         }

@@ -72,9 +72,16 @@ internal constructor() : WorkAction<KonanDependenciesWorker.Parameters> {
 
     logger.lifecycle("Computing dependencies from ${konanPropertiesFile.invariantSeparatorsPathString}")
 
-    val targetToUrls: Map<KonanTarget, Set<String>> = try {
-      val konanProperties: Properties = loadKonanProperties(konanPropertiesFile.toFile())
+    val konanProperties: Properties = try {
+      loadKonanProperties(konanPropertiesFile.toFile())
+    } catch (ex: Throwable) {
+      throw RuntimeException("Error loading $konanPropertiesFile", ex)
+    }
 
+    val dependenciesUrl = konanProperties["dependenciesUrl"]?.toString()
+      ?: error("dependenciesUrl missing in $konanPropertiesFile")
+
+    val targetToUrls: Map<KonanTarget, Set<String>> = try {
       val enabledKnTargets = HostManager().enabled
       println("Current host ${System.getProperty("os.name")}-${System.getProperty("os.arch")} has ${enabledKnTargets.size} targets: $enabledKnTargets")
 
@@ -96,7 +103,8 @@ internal constructor() : WorkAction<KonanDependenciesWorker.Parameters> {
           version = parameters.distVersion.get(),
           buildPlatform = parameters.buildPlatform.get(),
           targetPlatform = KonanTargetData.encode(target),
-          dependencies = convertToDependencyCoords(urls),
+          dependenciesUrl = dependenciesUrl,
+          dependencies = urls,
         )
       }
 
@@ -199,68 +207,6 @@ internal constructor() : WorkAction<KonanDependenciesWorker.Parameters> {
       archiveType: ArchiveType,
     ) {
     }
-  }
-
-  private fun convertToDependencyCoords(
-    urls: Set<String>,
-  ): Set<KotlinVersionTargetDependencies.Coordinates> {
-    return urls.map { url ->
-      convertToDependencyNotation(url)
-    }.toSet()
-  }
-
-  private fun convertToDependencyNotation(
-    url: String,
-  ): KotlinVersionTargetDependencies.Coordinates {
-    val uri = URI(url)
-
-    val fileNameElementsRegex =
-      Regex("""(?<fileId>.+)-(?<version>[\d.]+)(?:-(?<classifier>.+?))?\.(?<extension>[a-zA-Z0-9.]+)""")
-
-    val fileName = uri.path.substringAfterLast("/", "")
-    val match = fileNameElementsRegex.matchEntire(fileName)
-    check(match != null) { "Invalid dependency file name: $fileName" }
-
-    val fileId = match.groups["fileId"]?.value
-    val version = match.groups["version"]?.value
-    val classifier = match.groups["classifier"]?.value // classifier is optional
-    val extension = match.groups["extension"]?.value
-
-    if (fileId == null || version == null || extension == null) {
-      val missingElements = buildList {
-        if (fileId == null) add("fileId")
-        if (version == null) add("version")
-        if (extension == null) add("extension")
-      }
-      error("$missingElements missing from $fileName")
-    }
-
-    val groupPath = uri.path.removePrefix("/")
-      .substringBeforeLast("/", "")
-
-    val groupPathElements = groupPath.split("/")
-
-    val group: String
-    val module: String
-    val artifact: String?
-    if ("." in groupPathElements.lastOrNull().orEmpty()) {
-      group = groupPathElements.dropLast(1).joinToString(".")
-      module = groupPathElements.last()
-      artifact = fileId
-    } else {
-      group = groupPathElements.joinToString(".")
-      module = fileId
-      artifact = null
-    }
-
-    return KotlinVersionTargetDependencies.Coordinates(
-      group = group,
-      module = module,
-      version = version,
-      extension = extension,
-      classifier = classifier,
-      artifact = artifact,
-    )
   }
 
   companion object {

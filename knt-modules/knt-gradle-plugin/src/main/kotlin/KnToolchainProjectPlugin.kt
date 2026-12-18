@@ -4,6 +4,7 @@ import dev.adamko.kntoolchain.KnToolchainProjectExtension.Companion.EXTENSION_NA
 import dev.adamko.kntoolchain.internal.KgpNativeVersionSource.Companion.kgpNativeVersion
 import dev.adamko.kntoolchain.internal.KnToolchainsDirSource.Companion.knToolchainsDir
 import dev.adamko.kntoolchain.internal.KnpDependenciesCoordsSpec.Companion.knpDependenciesCoordsSpec
+import dev.adamko.kntoolchain.internal.KnpDependencyIvyCoordinates
 import dev.adamko.kntoolchain.internal.KnpDistributionConfigurations
 import dev.adamko.kntoolchain.internal.KnpDistributionDependencyCoordsSource.Companion.kotlinNativePrebuiltToolchainDependencySpec
 import dev.adamko.kntoolchain.internal.utils.CACHE_DIR_TAG_FILENAME
@@ -149,8 +150,9 @@ internal constructor(
       providers.knpDependenciesCoordsSpec(
         knpSpec = knpToolchainExtension.kotlinNativePrebuiltDistribution,
       ).map { coords ->
-        coords.map { coord ->
-          project.dependencies.create(coord.coord) {
+        coords.map { knpDependency ->
+          val coord = KnpDependencyIvyCoordinates.of(knpDependency)
+          project.dependencies.create(coord.notation) {
             val coordArtifact = coord.artifact
             if (coordArtifact != null) {
               // If `coord.artifact` is present, it indicates module != artifact.

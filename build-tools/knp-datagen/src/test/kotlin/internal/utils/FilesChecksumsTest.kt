@@ -2,6 +2,7 @@ package internal.utils
 
 import dev.adamko.kntoolchain.tools.internal.utils.md5ChecksumContent
 import dev.adamko.kntoolchain.tools.internal.utils.md5ChecksumContentOrNull
+import dev.adamko.kntoolchain.tools.internal.utils.sha256ChecksumContent
 import io.kotest.matchers.shouldBe
 import java.nio.file.Path
 import kotlin.io.path.createDirectories
@@ -39,5 +40,14 @@ class FilesChecksumsTest {
 
     file.writeText("")
     file.md5ChecksumContentOrNull() shouldBe "d41d8cd98f00b204e9800998ecf8427e"
+  }
+
+  @Test
+  fun `test sha256ChecksumContent`(
+    @TempDir tempDir: Path,
+  ) {
+    val file = tempDir.resolve("foo.txt")
+    file.writeText("")
+    file.sha256ChecksumContent() shouldBe "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   }
 }

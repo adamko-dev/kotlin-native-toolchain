@@ -11,6 +11,7 @@ description = "Determine the dependencies required for a Kotlin/Native Konan ins
 dependencies {
   implementation(platform(libs.kotlinxSerialization.bom))
   implementation(libs.kotlinxSerialization.json)
+  implementation(libs.apache.commonsCompress)
 
   compileOnly("org.jetbrains.kotlin:kotlin-gradle-plugin:${embeddedKotlinVersion}")
 
