@@ -32,7 +32,6 @@ import org.gradle.internal.extensions.core.debug
 import org.gradle.workers.WorkAction
 import org.gradle.workers.WorkParameters
 import org.jetbrains.kotlin.konan.properties.KonanPropertiesLoader
-import org.jetbrains.kotlin.konan.properties.loadProperties
 import org.jetbrains.kotlin.konan.target.HostManager
 import org.jetbrains.kotlin.konan.target.KonanTarget
 import org.jetbrains.kotlin.konan.target.loadConfigurables
@@ -126,8 +125,11 @@ internal constructor() : WorkAction<KonanDependenciesWorker.Parameters> {
   }
 
   private fun loadKonanProperties(konanPropFile: File): Properties {
-    val konanPropertiesFile = konanPropFile.invariantSeparatorsPath
-    return loadProperties(konanPropertiesFile)
+    val properties = Properties()
+    konanPropFile.bufferedReader().use { reader ->
+      properties.load(reader)
+    }
+    return properties
   }
 
   /**
