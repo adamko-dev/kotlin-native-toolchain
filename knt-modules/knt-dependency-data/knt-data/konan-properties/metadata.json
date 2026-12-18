@@ -560,26 +560,26 @@
       "archiveSha1": "f5acc2e356f0379cf695d021f38f75e2c5ecc663",
       "konanPropertiesSha256": "ff251706e2fddf718913db11e7632ca495cc31f197c60d65558ff2957a0610cd"
     },
-    "kotlin-native-prebuilt-2.5.0-Beta2-linux-x86_64-konan.properties": {
-      "version": "2.5.0-Beta2",
+    "kotlin-native-prebuilt-2.5.0-linux-x86_64-konan.properties": {
+      "version": "2.5.0",
       "buildPlatform": "linux:x86_64",
-      "archiveUrl": "https://repo1.maven.org/maven2/org/jetbrains/kotlin/kotlin-native-prebuilt/2.5.0-Beta2/kotlin-native-prebuilt-2.5.0-Beta2-linux-x86_64.tar.gz",
-      "archiveSha1": "3dc19d74d15654b82c99c70dfc803a49f7b72251",
-      "konanPropertiesSha256": "ceac36a6609315fe7294d4c5a50c99c78b8e7541d1baaba73bd39bb5eb0e31e3"
+      "archiveUrl": "https://repo1.maven.org/maven2/org/jetbrains/kotlin/kotlin-native-prebuilt/2.5.0/kotlin-native-prebuilt-2.5.0-linux-x86_64.tar.gz",
+      "archiveSha1": "d0fb9a734cfe6fa3f41278b9185db4121cd2272e",
+      "konanPropertiesSha256": "f97542e695ace13a87c7fdc27f456a0ec790455b72471eba66151f7c850eb84f"
     },
-    "kotlin-native-prebuilt-2.5.0-Beta2-macos-aarch64-konan.properties": {
-      "version": "2.5.0-Beta2",
+    "kotlin-native-prebuilt-2.5.0-macos-aarch64-konan.properties": {
+      "version": "2.5.0",
       "buildPlatform": "macos:aarch64",
-      "archiveUrl": "https://repo1.maven.org/maven2/org/jetbrains/kotlin/kotlin-native-prebuilt/2.5.0-Beta2/kotlin-native-prebuilt-2.5.0-Beta2-macos-aarch64.tar.gz",
-      "archiveSha1": "d4d83e1f85c1761a787db563daea5ff068cde71e",
-      "konanPropertiesSha256": "4fc2a2f66d270afbdb227e19e4c959e613529f44a48ad4a720650fdd7b1914d3"
+      "archiveUrl": "https://repo1.maven.org/maven2/org/jetbrains/kotlin/kotlin-native-prebuilt/2.5.0/kotlin-native-prebuilt-2.5.0-macos-aarch64.tar.gz",
+      "archiveSha1": "cde39331e1315313c27883a524c5a7ce4c60973c",
+      "konanPropertiesSha256": "a53c16bdf850d8d07dbe449891fda84cd0772b56ac59f6d4c097a198868733fc"
     },
-    "kotlin-native-prebuilt-2.5.0-Beta2-windows-x86_64-konan.properties": {
-      "version": "2.5.0-Beta2",
+    "kotlin-native-prebuilt-2.5.0-windows-x86_64-konan.properties": {
+      "version": "2.5.0",
       "buildPlatform": "windows:x86_64",
-      "archiveUrl": "https://repo1.maven.org/maven2/org/jetbrains/kotlin/kotlin-native-prebuilt/2.5.0-Beta2/kotlin-native-prebuilt-2.5.0-Beta2-windows-x86_64.zip",
-      "archiveSha1": "1bfb4909669d9960b41d7a7d9547d82f62cca939",
-      "konanPropertiesSha256": "52bc2c8b5466d59407293a1fadecd86461d1ce5415f1448b7b856ceb0e715cd5"
+      "archiveUrl": "https://repo1.maven.org/maven2/org/jetbrains/kotlin/kotlin-native-prebuilt/2.5.0/kotlin-native-prebuilt-2.5.0-windows-x86_64.zip",
+      "archiveSha1": "90e70c5b77db68a870fc6c8b516c120eb225c7a9",
+      "konanPropertiesSha256": "f78cd4703c69dd64c90645307a5125089f962512c1ebba899596c31abd36dd82"
     }
   }
 }

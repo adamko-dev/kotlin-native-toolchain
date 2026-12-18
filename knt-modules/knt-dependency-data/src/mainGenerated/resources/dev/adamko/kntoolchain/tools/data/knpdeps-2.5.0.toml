@@ -1,6 +1,6 @@
-# Kotlin/Native 2.5.0-Beta2 dependency data.
+# Kotlin/Native 2.5.0 dependency data.
 format = 1
-kotlinVersion = "2.5.0-Beta2"
+kotlinVersion = "2.5.0"
 baseUrl = "https://download.jetbrains.com/kotlin/native/"
 
 [linux-x86_64]

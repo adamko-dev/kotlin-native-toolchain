@@ -12749,7 +12749,7 @@
       ]
     },
     {
-      "version": "2.5.0-Beta2",
+      "version": "2.5.0",
       "buildPlatform": "linux:x86_64",
       "targetPlatform": "linux_x64:LINUX:X64",
       "dependenciesUrl": "https://download.jetbrains.com/kotlin/native",
@@ -12761,7 +12761,7 @@
       ]
     },
     {
-      "version": "2.5.0-Beta2",
+      "version": "2.5.0",
       "buildPlatform": "linux:x86_64",
       "targetPlatform": "linux_arm32_hfp:LINUX:ARM32",
       "dependenciesUrl": "https://download.jetbrains.com/kotlin/native",
@@ -12773,7 +12773,7 @@
       ]
     },
     {
-      "version": "2.5.0-Beta2",
+      "version": "2.5.0",
       "buildPlatform": "linux:x86_64",
       "targetPlatform": "linux_arm64:LINUX:ARM64",
       "dependenciesUrl": "https://download.jetbrains.com/kotlin/native",
@@ -12785,7 +12785,7 @@
       ]
     },
     {
-      "version": "2.5.0-Beta2",
+      "version": "2.5.0",
       "buildPlatform": "linux:x86_64",
       "targetPlatform": "mingw_x64:MINGW:X64",
       "dependenciesUrl": "https://download.jetbrains.com/kotlin/native",
@@ -12796,7 +12796,7 @@
       ]
     },
     {
-      "version": "2.5.0-Beta2",
+      "version": "2.5.0",
       "buildPlatform": "linux:x86_64",
       "targetPlatform": "android_x86:ANDROID:X86",
       "dependenciesUrl": "https://download.jetbrains.com/kotlin/native",
@@ -12808,7 +12808,7 @@
       ]
     },
     {
-      "version": "2.5.0-Beta2",
+      "version": "2.5.0",
       "buildPlatform": "linux:x86_64",
       "targetPlatform": "android_x64:ANDROID:X64",
       "dependenciesUrl": "https://download.jetbrains.com/kotlin/native",
@@ -12820,7 +12820,7 @@
       ]
     },
     {
-      "version": "2.5.0-Beta2",
+      "version": "2.5.0",
       "buildPlatform": "linux:x86_64",
       "targetPlatform": "android_arm32:ANDROID:ARM32",
       "dependenciesUrl": "https://download.jetbrains.com/kotlin/native",
@@ -12832,7 +12832,7 @@
       ]
     },
     {
-      "version": "2.5.0-Beta2",
+      "version": "2.5.0",
       "buildPlatform": "linux:x86_64",
       "targetPlatform": "android_arm64:ANDROID:ARM64",
       "dependenciesUrl": "https://download.jetbrains.com/kotlin/native",
@@ -12844,7 +12844,7 @@
       ]
     },
     {
-      "version": "2.5.0-Beta2",
+      "version": "2.5.0",
       "buildPlatform": "macos:aarch64",
       "targetPlatform": "linux_x64:LINUX:X64",
       "dependenciesUrl": "https://download.jetbrains.com/kotlin/native",
@@ -12855,7 +12855,7 @@
       ]
     },
     {
-      "version": "2.5.0-Beta2",
+      "version": "2.5.0",
       "buildPlatform": "macos:aarch64",
       "targetPlatform": "linux_arm32_hfp:LINUX:ARM32",
       "dependenciesUrl": "https://download.jetbrains.com/kotlin/native",
@@ -12866,7 +12866,7 @@
       ]
     },
     {
-      "version": "2.5.0-Beta2",
+      "version": "2.5.0",
       "buildPlatform": "macos:aarch64",
       "targetPlatform": "linux_arm64:LINUX:ARM64",
       "dependenciesUrl": "https://download.jetbrains.com/kotlin/native",
@@ -12877,7 +12877,7 @@
       ]
     },
     {
-      "version": "2.5.0-Beta2",
+      "version": "2.5.0",
       "buildPlatform": "macos:aarch64",
       "targetPlatform": "mingw_x64:MINGW:X64",
       "dependenciesUrl": "https://download.jetbrains.com/kotlin/native",
@@ -12888,7 +12888,7 @@
       ]
     },
     {
-      "version": "2.5.0-Beta2",
+      "version": "2.5.0",
       "buildPlatform": "macos:aarch64",
       "targetPlatform": "android_x86:ANDROID:X86",
       "dependenciesUrl": "https://download.jetbrains.com/kotlin/native",
@@ -12900,7 +12900,7 @@
       ]
     },
     {
-      "version": "2.5.0-Beta2",
+      "version": "2.5.0",
       "buildPlatform": "macos:aarch64",
       "targetPlatform": "android_x64:ANDROID:X64",
       "dependenciesUrl": "https://download.jetbrains.com/kotlin/native",
@@ -12912,7 +12912,7 @@
       ]
     },
     {
-      "version": "2.5.0-Beta2",
+      "version": "2.5.0",
       "buildPlatform": "macos:aarch64",
       "targetPlatform": "android_arm32:ANDROID:ARM32",
       "dependenciesUrl": "https://download.jetbrains.com/kotlin/native",
@@ -12924,7 +12924,7 @@
       ]
     },
     {
-      "version": "2.5.0-Beta2",
+      "version": "2.5.0",
       "buildPlatform": "macos:aarch64",
       "targetPlatform": "android_arm64:ANDROID:ARM64",
       "dependenciesUrl": "https://download.jetbrains.com/kotlin/native",
@@ -12936,7 +12936,7 @@
       ]
     },
     {
-      "version": "2.5.0-Beta2",
+      "version": "2.5.0",
       "buildPlatform": "macos:aarch64",
       "targetPlatform": "macos_x64:OSX:X64",
       "dependenciesUrl": "https://download.jetbrains.com/kotlin/native",
@@ -12946,7 +12946,7 @@
       ]
     },
     {
-      "version": "2.5.0-Beta2",
+      "version": "2.5.0",
       "buildPlatform": "macos:aarch64",
       "targetPlatform": "macos_arm64:OSX:ARM64",
       "dependenciesUrl": "https://download.jetbrains.com/kotlin/native",
@@ -12957,7 +12957,7 @@
       ]
     },
     {
-      "version": "2.5.0-Beta2",
+      "version": "2.5.0",
       "buildPlatform": "macos:aarch64",
       "targetPlatform": "ios_arm64:IOS:ARM64",
       "dependenciesUrl": "https://download.jetbrains.com/kotlin/native",
@@ -12967,7 +12967,7 @@
       ]
     },
     {
-      "version": "2.5.0-Beta2",
+      "version": "2.5.0",
       "buildPlatform": "macos:aarch64",
       "targetPlatform": "ios_x64:IOS:X64",
       "dependenciesUrl": "https://download.jetbrains.com/kotlin/native",
@@ -12977,7 +12977,7 @@
       ]
     },
     {
-      "version": "2.5.0-Beta2",
+      "version": "2.5.0",
       "buildPlatform": "macos:aarch64",
       "targetPlatform": "ios_simulator_arm64:IOS:ARM64",
       "dependenciesUrl": "https://download.jetbrains.com/kotlin/native",
@@ -12987,7 +12987,7 @@
       ]
     },
     {
-      "version": "2.5.0-Beta2",
+      "version": "2.5.0",
       "buildPlatform": "macos:aarch64",
       "targetPlatform": "watchos_arm32:WATCHOS:ARM32",
       "dependenciesUrl": "https://download.jetbrains.com/kotlin/native",
@@ -12997,7 +12997,7 @@
       ]
     },
     {
-      "version": "2.5.0-Beta2",
+      "version": "2.5.0",
       "buildPlatform": "macos:aarch64",
       "targetPlatform": "watchos_arm64:WATCHOS:ARM64",
       "dependenciesUrl": "https://download.jetbrains.com/kotlin/native",
@@ -13007,7 +13007,7 @@
       ]
     },
     {
-      "version": "2.5.0-Beta2",
+      "version": "2.5.0",
       "buildPlatform": "macos:aarch64",
       "targetPlatform": "watchos_x64:WATCHOS:X64",
       "dependenciesUrl": "https://download.jetbrains.com/kotlin/native",
@@ -13017,7 +13017,7 @@
       ]
     },
     {
-      "version": "2.5.0-Beta2",
+      "version": "2.5.0",
       "buildPlatform": "macos:aarch64",
       "targetPlatform": "watchos_simulator_arm64:WATCHOS:ARM64",
       "dependenciesUrl": "https://download.jetbrains.com/kotlin/native",
@@ -13027,7 +13027,7 @@
       ]
     },
     {
-      "version": "2.5.0-Beta2",
+      "version": "2.5.0",
       "buildPlatform": "macos:aarch64",
       "targetPlatform": "watchos_device_arm64:WATCHOS:ARM64",
       "dependenciesUrl": "https://download.jetbrains.com/kotlin/native",
@@ -13037,7 +13037,7 @@
       ]
     },
     {
-      "version": "2.5.0-Beta2",
+      "version": "2.5.0",
       "buildPlatform": "macos:aarch64",
       "targetPlatform": "tvos_arm64:TVOS:ARM64",
       "dependenciesUrl": "https://download.jetbrains.com/kotlin/native",
@@ -13047,7 +13047,7 @@
       ]
     },
     {
-      "version": "2.5.0-Beta2",
+      "version": "2.5.0",
       "buildPlatform": "macos:aarch64",
       "targetPlatform": "tvos_x64:TVOS:X64",
       "dependenciesUrl": "https://download.jetbrains.com/kotlin/native",
@@ -13057,7 +13057,7 @@
       ]
     },
     {
-      "version": "2.5.0-Beta2",
+      "version": "2.5.0",
       "buildPlatform": "macos:aarch64",
       "targetPlatform": "tvos_simulator_arm64:TVOS:ARM64",
       "dependenciesUrl": "https://download.jetbrains.com/kotlin/native",
@@ -13067,7 +13067,7 @@
       ]
     },
     {
-      "version": "2.5.0-Beta2",
+      "version": "2.5.0",
       "buildPlatform": "windows:x86_64",
       "targetPlatform": "linux_x64:LINUX:X64",
       "dependenciesUrl": "https://download.jetbrains.com/kotlin/native",
@@ -13079,7 +13079,7 @@
       ]
     },
     {
-      "version": "2.5.0-Beta2",
+      "version": "2.5.0",
       "buildPlatform": "windows:x86_64",
       "targetPlatform": "linux_arm32_hfp:LINUX:ARM32",
       "dependenciesUrl": "https://download.jetbrains.com/kotlin/native",
@@ -13091,7 +13091,7 @@
       ]
     },
     {
-      "version": "2.5.0-Beta2",
+      "version": "2.5.0",
       "buildPlatform": "windows:x86_64",
       "targetPlatform": "linux_arm64:LINUX:ARM64",
       "dependenciesUrl": "https://download.jetbrains.com/kotlin/native",
@@ -13103,7 +13103,7 @@
       ]
     },
     {
-      "version": "2.5.0-Beta2",
+      "version": "2.5.0",
       "buildPlatform": "windows:x86_64",
       "targetPlatform": "mingw_x64:MINGW:X64",
       "dependenciesUrl": "https://download.jetbrains.com/kotlin/native",
@@ -13115,7 +13115,7 @@
       ]
     },
     {
-      "version": "2.5.0-Beta2",
+      "version": "2.5.0",
       "buildPlatform": "windows:x86_64",
       "targetPlatform": "android_x86:ANDROID:X86",
       "dependenciesUrl": "https://download.jetbrains.com/kotlin/native",
@@ -13127,7 +13127,7 @@
       ]
     },
     {
-      "version": "2.5.0-Beta2",
+      "version": "2.5.0",
       "buildPlatform": "windows:x86_64",
       "targetPlatform": "android_x64:ANDROID:X64",
       "dependenciesUrl": "https://download.jetbrains.com/kotlin/native",
@@ -13139,7 +13139,7 @@
       ]
     },
     {
-      "version": "2.5.0-Beta2",
+      "version": "2.5.0",
       "buildPlatform": "windows:x86_64",
       "targetPlatform": "android_arm32:ANDROID:ARM32",
       "dependenciesUrl": "https://download.jetbrains.com/kotlin/native",
@@ -13151,7 +13151,7 @@
       ]
     },
     {
-      "version": "2.5.0-Beta2",
+      "version": "2.5.0",
       "buildPlatform": "windows:x86_64",
       "targetPlatform": "android_arm64:ANDROID:ARM64",
       "dependenciesUrl": "https://download.jetbrains.com/kotlin/native",

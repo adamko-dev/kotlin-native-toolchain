@@ -76,6 +76,7 @@ class KnDependencyDataTest {
 
   @Test
   fun `knDependencyDataFor should be empty for build platform without data`() {
-    knDependencyDataFor(KnpVersion.V2_5_0_Beta2, KnBuildPlatform.MacOs.X86_64).shouldBeEmpty()
+    // Use a stable release: pre-releases are removed from the generated data once the stable release is published.
+    knDependencyDataFor(KnpVersion.V2_5_0, KnBuildPlatform.MacOs.X86_64).shouldBeEmpty()
   }
 }

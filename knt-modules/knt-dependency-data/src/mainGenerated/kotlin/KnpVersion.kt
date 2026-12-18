@@ -66,7 +66,7 @@ data class KnpVersion internal constructor(
         V2_4_10,
         V2_4_20,
         V2_4_21,
-        V2_5_0_Beta2,
+        V2_5_0,
       )
     }
 
@@ -310,16 +310,16 @@ data class KnpVersion internal constructor(
         stageRevision = 0,
       )
 
-    /** Version `2.5.0-Beta2`. */
-    val V2_5_0_Beta2: KnpVersion =
+    /** Version `2.5.0`. */
+    val V2_5_0: KnpVersion =
       KnpVersion(
-        name = "V2_5_0_Beta2",
-        version = "2.5.0-Beta2",
+        name = "V2_5_0",
+        version = "2.5.0",
         major = 2,
         minor = 5,
         patch = 0,
-        stage = Beta,
-        stageRevision = 2,
+        stage = Release,
+        stageRevision = 0,
       )
   }
 }
