@@ -73,6 +73,7 @@ internal constructor(
       vs.parameters.checksumsDir.set(checksumsDir)
     }.map { installs ->
       if (installs.size > 1) {
+        // TODO use Problems API
         logger.warn(
           "Expected a single toolchain installation, but found ${installs.size}: ${installs.joinToString { it.toString() }}\n" +
               "\t${kotlinNativePrebuiltDistribution.debugString()}\n" +
