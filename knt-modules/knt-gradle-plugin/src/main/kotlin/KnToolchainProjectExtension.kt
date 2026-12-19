@@ -1,5 +1,8 @@
+@file:Suppress("UnstableApiUsage")
+
 package dev.adamko.kntoolchain
 
+import dev.adamko.kntoolchain.internal.utils.reportInstallationCountProblems
 import dev.adamko.kntoolchain.model.KotlinNativePrebuiltDistributionSpec
 import dev.adamko.kntoolchain.model.ProvisionedKnToolchain
 import dev.adamko.kntoolchain.operations.InstallKnToolchains
@@ -7,9 +10,8 @@ import java.nio.file.Path
 import javax.inject.Inject
 import org.gradle.api.Action
 import org.gradle.api.file.DirectoryProperty
-import org.gradle.api.logging.Logger
-import org.gradle.api.logging.Logging
 import org.gradle.api.model.ObjectFactory
+import org.gradle.api.problems.Problems
 import org.gradle.api.provider.Provider
 import org.gradle.api.provider.ProviderFactory
 import org.gradle.kotlin.dsl.newInstance
@@ -20,6 +22,7 @@ abstract class KnToolchainProjectExtension
 internal constructor(
   objects: ObjectFactory,
   private val providers: ProviderFactory,
+  private val problems: Problems,
 ) {
 
   /**
@@ -52,6 +55,7 @@ internal constructor(
    *
    * Use [provisionInstallation] to obtain a [Provider] of the distribution.
    */
+  // TODO why is this unused? Can we add a functional test to make it used?
   fun kotlinNativePrebuiltDistribution(configure: Action<KotlinNativePrebuiltDistributionSpec>) {
     configure.execute(kotlinNativePrebuiltDistribution)
   }
@@ -72,24 +76,19 @@ internal constructor(
       vs.parameters.baseInstallDir.set(baseInstallDir)
       vs.parameters.checksumsDir.set(checksumsDir)
     }.map { installs ->
-      if (installs.size > 1) {
-        // TODO use Problems API
-        logger.warn(
-          "Expected a single toolchain installation, but found ${installs.size}: ${installs.joinToString { it.toString() }}\n" +
-              "\t${kotlinNativePrebuiltDistribution.debugString()}\n" +
-              "\tknToolchainsDir:${baseInstallDir.orNull?.asFile?.invariantSeparatorsPath}\n" +
-              "\tchecksumsDir:${checksumsDir.orNull?.asFile?.invariantSeparatorsPath}"
-        )
-      } else if (installs.isEmpty()) {
-        logger.warn(
-          "Expected a single toolchain installation, but found none" +
-              "\t${kotlinNativePrebuiltDistribution.debugString()}\n" +
-              "\tknToolchainsDir:${baseInstallDir.orNull?.asFile?.invariantSeparatorsPath}\n" +
-              "\tchecksumsDir:${checksumsDir.orNull?.asFile?.invariantSeparatorsPath}"
-        )
+      val install = installs.singleOrNull()
+      if (install == null) {
+        problems.reportInstallationCountProblems(installs, installationDetails())
       }
-      installs.singleOrNull()
+      install
     }
+  }
+
+  /** Describe the requested installation, for problem reports. */
+  private fun installationDetails(): String {
+    return "${kotlinNativePrebuiltDistribution.debugString()}\n" +
+        "knToolchainsDir:${baseInstallDir.orNull?.asFile?.invariantSeparatorsPath}\n" +
+        "checksumsDir:${checksumsDir.orNull?.asFile?.invariantSeparatorsPath}"
   }
 
   /**
@@ -101,11 +100,11 @@ internal constructor(
    *
    * @see provisionInstallation
    */
+  // TODO why is this unused? Can we add a functional test to make it used?
   fun runKonan(): Provider<Path> =
     provisionInstallation().map { it.runKonan }
 
   companion object {
-    private val logger: Logger = Logging.getLogger(KnToolchainProjectExtension::class.java)
     const val EXTENSION_NAME = "knToolchain"
   }
 }
