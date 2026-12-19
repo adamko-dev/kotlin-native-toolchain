@@ -9,9 +9,9 @@
   <defs id="banner-defs">
     <style><![CDATA[
       /*
-      Only the glyphs needed for 'K/N Toolchain' and 'Kotlin Native Toolchain' are embedded, from:
+      Embedded because GitHub shows README images as <img>, which can't load external fonts.
+      Subset to the glyphs of 'K/N Toolchain' and 'Kotlin Native Toolchain':
       https://fonts.googleapis.com/css2?family=JetBrains+Mono&text=Kotlin%20Native%20Toolchain%2F
-      (The font has to be embedded, because GitHub shows README images as <img>, which can't load external fonts.)
       */
       @font-face {
         font-family: 'JetBrains Mono';
@@ -21,7 +21,7 @@
       }
     ]]></style>
 
-    <!-- A copy of the logo's definitions from logo.svg: see that file for how the chain is drawn. -->
+    <!-- Copied from logo.svg, which explains how the chain is drawn. -->
     <rect id="chain-link-shape" x="0" y="0" width="36" height="23" rx="11.5"/>
     <linearGradient id="chain-orange-gradient" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="36" y2="23">
       <stop offset="0" stop-color="#FFA23A"/>
@@ -74,6 +74,6 @@
     </g>
   </g>
 
-  <!-- Vertically centred on the logo: the baseline sits half the cap height (~0.73em) below the middle. -->
+  <!-- Centred on the logo: the baseline is half the cap height (~0.73em) below the middle. -->
   <text id="title" x="36" y="20.7" font-family="JetBrains Mono, monospace" font-size="13" fill="#fff">K/N Toolchain</text>
 </svg>

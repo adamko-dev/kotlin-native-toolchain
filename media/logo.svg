@@ -1,15 +1,11 @@
 <svg id="chain-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-    <!-- Two chunky links, so the logo stays legible at 16px: thick strokes and open holes.
-         A dark rim around each link separates it from coloured backgrounds,
-         such as IntelliJ's project-colour gradient in the title bar. -->
+    <!-- Thick strokes and open holes keep the logo legible at 16px.
+         The dark rim separates the links from coloured backgrounds, such as IntelliJ's title bar. -->
     <defs id="chain-defs">
-        <!-- The shape of a single link, in the rotated frame (see #chain-links).
-             A stadium: rx is half the height, so both ends are semicircles.
-             Each link is positioned by the transform on its <use>. -->
+        <!-- A stadium (rx is half the height), positioned by the translate() on each <use>. -->
         <rect id="chain-link-shape" x="0" y="0" width="36" height="23" rx="11.5"/>
 
-        <!-- Each gradient stays within one hue, so the two links stay distinct at small sizes.
-             Gradients are in link-local coordinates, so they move with their link. -->
+        <!-- One hue per link, so the links stay distinct at small sizes. -->
         <linearGradient id="chain-orange-gradient" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="36" y2="23">
             <stop offset="0" stop-color="#FFA23A"/>
             <stop offset="1" stop-color="#F0542C"/>
@@ -19,33 +15,27 @@
             <stop offset="1" stop-color="#6A4DF5"/>
         </linearGradient>
 
-        <!-- Applied outside the rotation, so the shadow falls straight down in screen space. -->
+        <!-- Applied outside the rotation, so the shadow falls straight down. -->
         <filter id="chain-drop-shadow" x="-20%" y="-20%" width="140%" height="140%">
             <feDropShadow id="chain-drop-shadow-effect" dx="0" dy="1.5" stdDeviation="1.2" flood-color="#000"
                           flood-opacity="0.45"/>
         </filter>
 
-        <!-- In the rotated frame the two links' end arcs cross at (32, 21.4) and (32, 42.6).
-             Each link is cut where the other link passes over it:
-             the orange link passes over in the top half, the blue link in the bottom half.
-             The cut (stroke-width 14) matches the rim, so the rim of the link on top borders the link underneath. -->
+        <!-- Each link is cut where the other passes over it: orange in the top half, blue in the bottom half.
+             Each cut must match the other link's translate() and rim width. -->
         <mask id="chain-blue-under-orange-mask" maskUnits="userSpaceOnUse" x="-40" y="-40" width="144" height="144">
             <rect id="chain-blue-under-orange-mask-visible" x="-40" y="-40" width="144" height="144" fill="#fff"/>
-            <!-- Must match the translate() of #chain-orange-link.
-                 Clipping to the top half keeps the cut to the top crossing. -->
             <use id="chain-blue-under-orange-mask-cut" href="#chain-link-shape" transform="translate(3,20.5)"
                  clip-path="url(#chain-top-half)"
                  fill="none" stroke="#000" stroke-width="14"/>
         </mask>
         <mask id="chain-orange-under-blue-mask" maskUnits="userSpaceOnUse" x="-40" y="-40" width="144" height="144">
             <rect id="chain-orange-under-blue-mask-visible" x="-40" y="-40" width="144" height="144" fill="#fff"/>
-            <!-- Must match the translate() of #chain-blue-link. -->
             <use id="chain-orange-under-blue-mask-cut" href="#chain-link-shape" transform="translate(25,20.5)"
                  clip-path="url(#chain-bottom-half)"
                  fill="none" stroke="#000" stroke-width="14"/>
         </mask>
-        <!-- A clip path is in the user space of the element it clips, after that element's transform,
-             so these are in link-local coordinates: the axis of both links is at y = 11.5. -->
+        <!-- In link-local coordinates, where the links' axis is at y = 11.5. -->
         <clipPath id="chain-top-half">
             <rect id="chain-top-half-area" x="-40" y="-40" width="144" height="51.5"/>
         </clipPath>
@@ -54,13 +44,10 @@
         </clipPath>
     </defs>
     <g id="chain-shadowed" filter="url(#chain-drop-shadow)">
-        <!-- The chain lies along the diagonal: rotated -45° around the centre, so the orange link is at the bottom left.
-             In the rotated frame the links span x from -2 to 66 and y from 15.5 to 48.5.
-             That fits the 64×64 viewBox after rotation, because the ends are round,
+        <!-- Along the diagonal, orange at the bottom left. The round ends keep the links inside the viewBox,
              with ~2.5 units to spare for the shadow. -->
         <g id="chain-links" transform="rotate(-45 32 32)">
             <g id="chain-orange-link-masked" mask="url(#chain-orange-under-blue-mask)">
-                <!-- The rim: 2 units either side of the stroke. Must match the cut width in the masks. -->
                 <use id="chain-orange-link-rim" href="#chain-link-shape" transform="translate(3,20.5)"
                      fill="none" stroke="#000" stroke-opacity="0.85" stroke-width="14"/>
                 <use id="chain-orange-link" href="#chain-link-shape" transform="translate(3,20.5)"
