@@ -28,11 +28,14 @@ import org.gradle.kotlin.dsl.of
  * Use [KgpNativeVersionSource.Companion.kgpNativeVersion] to get a new instance.
  */
 // TODO Detect if K/N compilation runs via the Kotlin Build Tools API (BTA), and if so use BTA's compiler version.
-//      As of KGP 2.5.20-dev, BTA has no Native toolchain (only JVM, JS/Wasm, ABI validation, CRI),
+//      BTA 2.5.20 (unreleased as of December 2026) adds an experimental `NativePlatformToolchain`,
+//      but it's a proof of concept that only compiles .kt to .klib, and doesn't link binaries.
+//      KGP doesn't use it yet: K/N compilation never runs via BTA,
 //      and KGP only has `kotlin.js.runViaBuildToolsApi` and `kotlin.wasm.runViaBuildToolsApi`.
-//      Possible future signals (guesses based on existing naming):
-//      - a `kotlin.native.runViaBuildToolsApi` Gradle property (read via `providers.gradleProperty`, no KGP classes needed),
-//      - a BTA `NativePlatformToolchain`, available via `KotlinToolchains.getToolchain(...)` on KGP's classloader.
+//      Possible future signals:
+//      - a `kotlin.native.runViaBuildToolsApi` Gradle property (a guess based on existing naming;
+//        read via `providers.gradleProperty`, no KGP classes needed),
+//      - KGP using `NativePlatformToolchain`, available via `KotlinToolchains.getToolchain(...)` on KGP's classloader.
 //      Note: `KotlinTopLevelExtension.compilerVersion` (experimental, KGP 2.2.0+) only affects BTA platforms, not K/N.
 internal abstract class KgpNativeVersionSource
 @Inject
@@ -50,11 +53,7 @@ internal constructor() : ValueSource<String, KgpNativeVersionSource.Parameters> 
   override fun obtain(): String? {
     val kotlinNativeVersion = parameters.kotlinNativeVersion.orNull
 
-    val version: String? = if (kotlinNativeVersion != null) {
-      kotlinNativeVersion
-    } else {
-      loadFromKgpProjectProperties()
-    }
+    val version: String? = kotlinNativeVersion ?: loadFromKgpProjectProperties()
 
     logger.info { "KgpNativeVersionSource: $version" }
     return version
