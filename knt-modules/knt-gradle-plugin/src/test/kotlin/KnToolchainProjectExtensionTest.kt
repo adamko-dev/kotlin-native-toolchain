@@ -1,11 +1,14 @@
 package dev.adamko.kntoolchain
 
+import dev.adamko.kntoolchain.tools.data.KnBuildPlatform
+import dev.adamko.kntoolchain.tools.data.KnCompileTarget
 import dev.adamko.kntoolchain.tools.data.KnpVersion
 import io.kotest.assertions.throwables.shouldThrowAny
 import io.kotest.matchers.nulls.shouldNotBeNull
 import io.kotest.matchers.shouldBe
 import io.kotest.matchers.string.shouldContain
 import java.nio.file.Path
+import kotlin.io.path.exists
 import kotlin.io.path.writeText
 import org.gradle.api.Project
 import org.gradle.testfixtures.ProjectBuilder
@@ -71,12 +74,52 @@ class KnToolchainProjectExtensionTest {
     extension.kotlinNativePrebuiltDistribution.version.get() shouldBe KnpVersion.latestRelease
   }
 
+  @Test
+  fun `kotlinNativePrebuiltDistribution DSL function configures the distribution spec`(
+    @TempDir tmpDir: Path,
+  ) {
+    val project = createProject(tmpDir)
+
+    val extension = project.knToolchainExtension()
+
+    extension.kotlinNativePrebuiltDistribution { spec ->
+      spec.buildPlatform.set(KnBuildPlatform.Windows.X86_64)
+      spec.compileTargets.set(setOf(KnCompileTarget.LinuxX64))
+    }
+
+    val knpDist = extension.kotlinNativePrebuiltDistribution
+    knpDist.buildPlatform.get() shouldBe KnBuildPlatform.Windows.X86_64
+    knpDist.compileTargets.get() shouldBe setOf(KnCompileTarget.LinuxX64)
+    // The default is derived from the configured build platform.
+    knpDist.relativePathToRunKonan.get() shouldBe "bin/run_konan.bat"
+  }
+
+  @Test
+  fun `runKonan does not install the toolchain until the provider is evaluated`(
+    @TempDir tmpDir: Path,
+  ) {
+    val project = createProject(tmpDir.resolve("project"))
+
+    val extension = project.knToolchainExtension()
+    val baseInstallDir = tmpDir.resolve("kn-toolchains")
+    extension.baseInstallDir.set(baseInstallDir.toFile())
+
+    val runKonan = extension.runKonan()
+
+    // Evaluating the provider would download the toolchain, so only check that creating it doesn't.
+    runKonan.shouldNotBeNull()
+    baseInstallDir.exists() shouldBe false
+  }
+
   companion object {
     private fun createProject(
       projectDir: Path,
-      kotlinNativeVersion: String,
+      kotlinNativeVersion: String? = null,
     ): Project {
-      projectDir.resolve("gradle.properties").writeText("kotlin.native.version=$kotlinNativeVersion")
+      if (kotlinNativeVersion != null) {
+        projectDir.resolve("gradle.properties")
+          .writeText("kotlin.native.version=$kotlinNativeVersion")
+      }
 
       val project = ProjectBuilder.builder()
         .withProjectDir(projectDir.toFile())

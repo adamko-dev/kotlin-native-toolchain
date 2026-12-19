@@ -55,7 +55,6 @@ internal constructor(
    *
    * Use [provisionInstallation] to obtain a [Provider] of the distribution.
    */
-  // TODO why is this unused? Can we add a functional test to make it used?
   fun kotlinNativePrebuiltDistribution(configure: Action<KotlinNativePrebuiltDistributionSpec>) {
     configure.execute(kotlinNativePrebuiltDistribution)
   }
@@ -100,7 +99,6 @@ internal constructor(
    *
    * @see provisionInstallation
    */
-  // TODO why is this unused? Can we add a functional test to make it used?
   fun runKonan(): Provider<Path> =
     provisionInstallation().map { it.runKonan }
 
