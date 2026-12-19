@@ -43,7 +43,11 @@ private fun <T : ArchiveEntry> ArchiveInputStream<T>.sequence(): Sequence<T> =
  * @param archive The archive content. It is closed when this function returns.
  */
 internal fun extractKonanPropertiesFromZip(archive: SeekableByteChannel): ByteArray {
-  // TODO protect against zip bombs and zip slip https://stackoverflow.com/questions/72474144/apache-commons-compress-as-solution-to-zip-bomb/79582678#79582678
+  // Zip slip (entries writing outside the target directory) isn't possible: nothing from the archive is written to disk.
+  // Zip bombs are limited by readKonanProperties, which reads at most MAX_KONAN_PROPERTIES_SIZE bytes.
+  // ZipFile still loads the whole central directory into memory,
+  // so a crafted archive with a huge number of entries could use a lot of memory.
+  // That's acceptable because the archives come from a trusted repository (Maven Central by default).
   ZipFile.builder()
     .setSeekableByteChannel(archive)
     // By default, ZipFile reads the local file header of every entry, which reads most of the archive.
