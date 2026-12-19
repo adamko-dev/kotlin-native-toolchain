@@ -23,7 +23,6 @@ import org.gradle.api.file.DirectoryProperty
 import org.gradle.api.provider.ListProperty
 import org.gradle.api.provider.Property
 import org.gradle.api.tasks.*
-import org.gradle.api.tasks.PathSensitivity.RELATIVE
 import org.gradle.work.DisableCachingByDefault
 
 /**
@@ -97,7 +96,7 @@ internal constructor() : DefaultTask() {
       val committedEntry = committedMetadata[fileName]
       if (committedDir != null && committedEntry != null) {
         val committedFile = committedDir.resolve(fileName)
-        committedFile.checkSha256ChecksumContent(committedEntry.konanPropertiesSha256, KonanPropertiesMetadata.FILE_NAME)
+        checkSha256ChecksumContent(committedFile, committedEntry.konanPropertiesSha256, KonanPropertiesMetadata.FILE_NAME)
         committedFile.copyTo(outputFile)
         entries[fileName] = committedEntry
       } else {

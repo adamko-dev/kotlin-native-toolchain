@@ -17,7 +17,6 @@ import org.gradle.api.file.ConfigurableFileCollection
 import org.gradle.api.file.DirectoryProperty
 import org.gradle.api.file.RegularFileProperty
 import org.gradle.api.tasks.*
-import org.gradle.api.tasks.PathSensitivity.RELATIVE
 import org.gradle.kotlin.dsl.submit
 import org.gradle.workers.WorkerExecutor
 
@@ -134,7 +133,7 @@ internal constructor(
 
     return metadata.files.map { (fileName, entry) ->
       val konanProperties = konanPropertiesDir.resolve(fileName)
-      konanProperties.checkSha256ChecksumContent(entry.konanPropertiesSha256, KonanPropertiesMetadata.FILE_NAME)
+      checkSha256ChecksumContent(konanProperties, entry.konanPropertiesSha256, KonanPropertiesMetadata.FILE_NAME)
       KnpDist(
         version = entry.version,
         buildPlatform = entry.buildPlatform,

@@ -9,11 +9,12 @@ import kotlin.io.path.inputStream
 import kotlin.io.path.invariantSeparatorsPathString
 import kotlin.io.path.isRegularFile
 
-//todo use https://github.com/adamko-dev/xxh3kt instead of MessageDigest
-
 /**
  * Create an MD5 checksum for the content of the file if it exists.
  * Otherwise, return `null`.
+ *
+ * MD5 is required to compare a file with the ETag of a Maven Central download,
+ * so it can't be replaced by a different algorithm.
  */
 internal fun Path.md5ChecksumContentOrNull(): String? {
   if (!exists()) return null
@@ -38,13 +39,13 @@ internal fun Path.sha256ChecksumContent(): String =
  *
  * @param source Where [expected] comes from, used in the error message.
  */
-internal fun Path.checkSha256ChecksumContent(expected: String, source: String) {
-  check(exists()) {
-    "$invariantSeparatorsPathString is listed in $source, but does not exist"
+internal fun checkSha256ChecksumContent(path: Path, expected: String, source: String) {
+  check(path.exists()) {
+    "${path.invariantSeparatorsPathString} is listed in $source, but does not exist"
   }
-  val actual = sha256ChecksumContent()
+  val actual = path.sha256ChecksumContent()
   check(actual == expected) {
-    "$invariantSeparatorsPathString has checksum $actual, but $source expects $expected"
+    "${path.invariantSeparatorsPathString} has checksum $actual, but $source expects $expected"
   }
 }
 
