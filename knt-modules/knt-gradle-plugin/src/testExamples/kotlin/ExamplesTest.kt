@@ -147,7 +147,8 @@ class ExamplesTest {
       osName.startsWith("Mac")     ->
         when (osArch) {
           "aarch64" -> "runDebugExecutableMacosArm64"
-          "x64"     -> "runDebugExecutableMacosX64"
+          // Kotlin/Native 2.5.0 dropped Intel Mac hosts and the macosX64 target.
+          "x86_64"  -> error("The example uses Kotlin/Native 2.5.0, which doesn't support Intel Mac hosts")
           else      -> error("Unknown arch: $osArch")
         }
 
