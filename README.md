@@ -1,95 +1,120 @@
-# Kotlin Native Toolchain
+<picture>
+  <img alt="Kotlin Native Toolchain" src="./media/banner.svg" style="margin: 1em">
+</picture>
 
-The Kotlin Native Toolchain Gradle plugin installs the tools required for Kotlin/Native development.
-For example, installing `clang` for compiling C/C++ code to be compatible with Kotlin/Native.
+A Gradle plugin that downloads and installs a Kotlin/Native `kotlin-native-prebuilt` distribution, including the toolchain dependencies (`clang`, `llvm-ar`, sysroots, etc.) for the selected compile targets.
 
-It is easy to use, and cache-friendly.
+Use it to compile C/C++ code that is compatible with Kotlin/Native, without depending on the Kotlin Gradle Plugin (KGP).
 
-### Usage
+Downloads go through Gradle dependency resolution, so they are cached by Gradle.
 
-#### Requirements
+## Requirements
 
-- Gradle 9.0+
-- Kotlin 2.0.0+
-   (Versions of kotlin-native-prebuilt prior to 2.0.0 were not published to Maven Central.)
+- Gradle 9.3+
+- Kotlin/Native 2.0.0+ (earlier `kotlin-native-prebuilt` versions are not on Maven Central)
 
-#### Using in a project
+## Setup
 
-KNPT is a Gradle plugin and can be applied to a project as follows:
+Plugin ID: `dev.adamko.kotlin-native-toolchain`. It can be applied to settings, projects, or both.
+
+### Settings (recommended)
 
 ```kotlin
-// build.gradle.kts
-import dev.adamko.kntoolchain.kotlinNativePrebuiltDependencies
-
+// settings.gradle.kts
 plugins {
   id("dev.adamko.kotlin-native-toolchain") version "x.x.x"
 }
 
+dependencyResolutionManagement {
+  repositories {
+    mavenCentral() // kotlin-native-prebuilt distributions
+  }
+}
+```
+
+The settings plugin:
+
+- adds the `kotlinNativePrebuiltDependencies()` repository to `dependencyResolutionManagement`,
+- registers `checkKnToolchains` in the root project (wired into `check`), which verifies the checksums of installed toolchains.
+
+It does not apply the plugin to projects. Apply it in each project that needs a toolchain.
+
+### Project
+
+```kotlin
+// build.gradle.kts
+import dev.adamko.kntoolchain.kotlinNativePrebuiltDependencies
+import dev.adamko.kntoolchain.tools.data.KnCompileTarget
+
+plugins {
+  id("dev.adamko.kotlin-native-toolchain") // add `version "x.x.x"` if not applied in settings
+}
+
+// Only needed if the settings plugin isn't applied.
 repositories {
+  mavenCentral()
   kotlinNativePrebuiltDependencies()
 }
-```
 
-The installation directory can be obtained using `knToolchain.provisionInstallation()`,
-which returns a `Provider<Path>`.
-**Important**: the `Provider` must only be evaluated in the task execution phase.
-
-```kotlin
-val knToolchainUser by tasks.registering {
-  val knToolchain = knToolchain.provisionInstallation()
-
-  doLast {
-    val knToolchain = knToolchain.get()
-    println("knToolchain dir: {" + knToolchain.invariantSeparatorsPathString + "}")
+knToolchain {
+  kotlinNativePrebuiltDistribution {
+    // Required: no targets are selected by default.
+    compileTargets = setOf(KnCompileTarget.LinuxX64)
   }
 }
 ```
 
+## Using the toolchain
+
 ```kotlin
-val knToolchainUser by tasks.registering {
-  val knToolchain = knToolchain.provisionInstallation()
-  inputs.dir(knToolchain)
+import kotlin.io.path.invariantSeparatorsPathString
+
+val useToolchain by tasks.registering {
+  val toolchain = knToolchain.provisionInstallation()
 
   doLast {
-    val knToolchain = knToolchain.get()
-    println("knToolchain dir: " + knToolchain.invariantSeparatorsPathString)
+    // Evaluating the provider downloads and installs the toolchain, if needed.
+    val tc = toolchain.get()
+    println(tc.runKonan.invariantSeparatorsPathString)
   }
 }
 ```
 
-#### Using in settings
+- `knToolchain.provisionInstallation()` returns `Provider<ProvisionedKnToolchain>`.
+- `knToolchain.runKonan()` returns `Provider<Path>`, a shortcut for the `run_konan` script.
+- **Only evaluate these providers during task execution** (e.g. in `doLast {}`, or a task action), because evaluating them downloads files. Passing them into task properties (`Property<Path>`) is fine.
 
-The `dev.adamko.kotlin-native-toolchain` plugin can also be applied as a Settings plugin,
-in a `settings.gradle.kts` file.
+`ProvisionedKnToolchain` properties:
 
-This has two advantages:
+- `buildPlatform`: the platform the toolchain runs on.
+- `compileTargets`: the targets the toolchain was provisioned for.
+- `konanDataDir`: the base directory of all installed distributions. Set `KONAN_DATA_DIR` to this.
+- `installationDir`: the directory of this distribution.
+- `runKonan`: path to `bin/run_konan` (`bin/run_konan.bat` on Windows).
 
-1. The `kotlinNativePrebuiltDependencies()` repository will be automatically added in `dependencyResolutionManagement {}`.
-2. The plugin will register a task that will verify the checksums of the install distributions.
+Run the bundled tools with `run_konan <tool> <tool args>`, and set the `KONAN_DATA_DIR` environment variable:
 
-### Configuration
+```text
+run_konan clang clang <konan target name> -c foo.c
+run_konan llvm llvm-ar -r libfoo.a foo.o
+```
 
-The location of the installation directory can be configured in the DSL, or via the environment variable `KN_TOOLCHAINS_DIR`.
+On Windows, invoke `run_konan.bat` through `cmd.exe /c`.
 
-### Motivation
+See [`examples/c-compile-example`](examples/c-compile-example) for a complete example, compiling a C library for several K/N targets and using it with cinterop.
 
-C code must be compiled before it can be used in Kotlin/Native code.
+## Configuration
 
-K/N uses C compilation tools (for example, `gcc` and `clang`).
-Furthermore, specific versions of these tools are required.
-Installing older versions of these tools on a machine is sometimes challenging.
+`knToolchain.kotlinNativePrebuiltDistribution`:
 
-K/N's solution a pre-packaged distribution of the required tools, named 'kotlin-native-prebuilt'.
-Each K/N target and Kotlin version has a variant of the prebuilt distribution.
-Kotlin Gradle plugin provisions distributions into `~/.konan/`, by default.
-The default install tool
-(see [`org.jetbrains.kotlin:kotlin-native-utils`][DependencyDownloader.kt])
-is not cache-friendly, and is quite tightly integrated into KGP.
+- `compileTargets`: no default, must be set, e.g. `setOf(KnCompileTarget.LinuxX64)` or `KnCompileTarget.allTargets`.
+- `version`: defaults to the K/N version from the `kotlin.native.version` Gradle property, or from KGP if it's on the classpath. Otherwise `KnpVersion.latestRelease`.
+- `buildPlatform`: defaults to the current host.
 
-Other Gradle plugins could rely on KGP to provision a kotlin-native-prebuilt distribution,
-however, relying on KGP causes unnecessary coupling with K/N compilation, commonizer, and cinterop tasks.
-It's hard to get the coupling right.
-Problems manifest in strange compilation errors, (because KGP hasn't provisioned kotlin-native-prebuilt yet),
-or IntelliJ import errors (because it's hard to trigger KGP's provisioning).
+If the detected K/N version isn't supported by the plugin, the build fails. Set `version` explicitly, e.g. `version = KnpVersion.V2_3_0`, or update the plugin. `KnpVersion.allVersions` lists the supported versions.
 
-[DependencyDownloader.kt]: https://github.com/JetBrains/kotlin/blob/v2.1.21/native/utils/src/org/jetbrains/kotlin/konan/util/DependencyDownloader.kt
+`knToolchain.baseInstallDir`: where toolchains are installed, shared between projects. Defaults to the `KN_TOOLCHAINS_DIR` environment variable if set, otherwise `<user cache dir>/kn-toolchains`. The user cache dir is `$XDG_CACHE_HOME` if set (on any OS), otherwise:
+
+- Linux: `~/.cache/`
+- macOS: `~/Library/Caches/`
+- Windows: `%APPDATA%/Caches/`

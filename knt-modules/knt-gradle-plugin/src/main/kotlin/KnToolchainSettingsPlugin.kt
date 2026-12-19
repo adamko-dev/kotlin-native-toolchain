@@ -39,7 +39,7 @@ internal constructor() : Plugin<Settings> {
     }
   }
 
-
+  @IgnorableReturnValue
   private fun createExtension(settings: Settings): KnToolchainSettingsExtension {
     return settings.extensions.create<KnToolchainSettingsExtension>(KnToolchainSettingsExtension.EXTENSION_NAME).apply {
     }

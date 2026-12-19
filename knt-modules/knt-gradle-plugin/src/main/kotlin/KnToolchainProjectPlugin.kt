@@ -1,21 +1,20 @@
 package dev.adamko.kntoolchain
 
 import dev.adamko.kntoolchain.KnToolchainProjectExtension.Companion.EXTENSION_NAME
+import dev.adamko.kntoolchain.internal.KgpNativeVersionSource.Companion.kgpNativeVersion
 import dev.adamko.kntoolchain.internal.KnToolchainsDirSource.Companion.knToolchainsDir
 import dev.adamko.kntoolchain.internal.KnpDependenciesCoordsSpec.Companion.knpDependenciesCoordsSpec
+import dev.adamko.kntoolchain.internal.KnpDependencyIvyCoordinates
 import dev.adamko.kntoolchain.internal.KnpDistributionConfigurations
 import dev.adamko.kntoolchain.internal.KnpDistributionDependencyCoordsSource.Companion.kotlinNativePrebuiltToolchainDependencySpec
 import dev.adamko.kntoolchain.internal.utils.CACHE_DIR_TAG_FILENAME
 import dev.adamko.kntoolchain.tools.data.KnBuildPlatform
 import dev.adamko.kntoolchain.tools.data.KnpVersion
 import java.io.File
-import java.nio.file.Path
-import java.util.*
 import javax.inject.Inject
 import org.gradle.api.Plugin
 import org.gradle.api.Project
 import org.gradle.api.artifacts.Dependency
-import org.gradle.api.file.ProjectLayout
 import org.gradle.api.file.RegularFileProperty
 import org.gradle.api.model.ObjectFactory
 import org.gradle.api.provider.Provider
@@ -30,7 +29,6 @@ abstract class KnToolchainProjectPlugin
 internal constructor(
   private val objects: ObjectFactory,
   private val providers: ProviderFactory,
-  private val layout: ProjectLayout,
 ) : Plugin<Project> {
 
   override fun apply(project: Project) {
@@ -52,7 +50,7 @@ internal constructor(
   internal fun createKnToolchainExtension(project: Project): KnToolchainProjectExtension {
     return project.extensions.create<KnToolchainProjectExtension>(EXTENSION_NAME).apply {
 
-      baseInstallDir.convention(layout.dir(providers.knToolchainsDir().map(Path::toFile)))
+      baseInstallDir.convention(providers.knToolchainsDir())
       checksumsDir.convention(baseInstallDir.dir("checksums"))
 
       val currentOs = providers.systemProperty("os.name").map { osName ->
@@ -81,11 +79,22 @@ internal constructor(
         }
       )
       kotlinNativePrebuiltDistribution.version.convention(
-        providers.provider {
-          KnpVersion.allVersions.firstOrNull {
-            it.version == kotlinGradlePluginVersion
+        providers.kgpNativeVersion()
+          .map { kgpNativeVersion ->
+            val knpVersion = KnpVersion.allVersions.firstOrNull { it.version == kgpNativeVersion }
+            if (knpVersion == null) {
+              error(
+                "Kotlin Native Toolchain does not support detected Kotlin/Native version '$kgpNativeVersion' " +
+                    "(from the `kotlin.native.version` Gradle property, or the Kotlin Gradle Plugin).\n" +
+                    "Supported versions: ${KnpVersion.allVersions.joinToString { it.version }}.\n" +
+                    "Either set a supported version explicitly " +
+                    "(e.g. `knToolchain.kotlinNativePrebuiltDistribution.version = KnpVersion.${KnpVersion.latestRelease.name}`), " +
+                    "or update Kotlin Native Toolchain."
+              )
+            }
+            knpVersion
           }
-        }
+          .orElse(KnpVersion.latestRelease)
       )
 
       kotlinNativePrebuiltDistribution.coordinates.convention(
@@ -93,6 +102,12 @@ internal constructor(
           buildPlatform = kotlinNativePrebuiltDistribution.buildPlatform,
           version = kotlinNativePrebuiltDistribution.version,
         )
+      )
+
+      kotlinNativePrebuiltDistribution.relativePathToRunKonan.convention(
+        kotlinNativePrebuiltDistribution.buildPlatform.map { platform ->
+          if (platform.family == KnBuildPlatform.OsFamily.Windows) "bin/run_konan.bat" else "bin/run_konan"
+        }
       )
 
       kotlinNativePrebuiltDistribution.installFileExcludes.convention(
@@ -135,8 +150,9 @@ internal constructor(
       providers.knpDependenciesCoordsSpec(
         knpSpec = knpToolchainExtension.kotlinNativePrebuiltDistribution,
       ).map { coords ->
-        coords.map { coord ->
-          project.dependencies.create(coord.coord) {
+        coords.map { knpDependency ->
+          val coord = KnpDependencyIvyCoordinates.of(knpDependency)
+          project.dependencies.create(coord.notation) {
             val coordArtifact = coord.artifact
             if (coordArtifact != null) {
               // If `coord.artifact` is present, it indicates module != artifact.
@@ -166,17 +182,7 @@ internal constructor(
     )
   }
 
+  @IgnorableReturnValue
   private fun RegularFileProperty.convention(file: Provider<File>): RegularFileProperty =
     convention(objects.fileProperty().fileProvider(file))
-
-  companion object {
-    private val kotlinGradlePluginVersion: String? by lazy {
-      val propFileName = "project.properties"
-      val inputStream = this::class.java.classLoader!!.getResourceAsStream(propFileName)
-        ?: return@lazy null
-      val props = Properties()
-      inputStream.use { props.load(it) }
-      props.getProperty("project.version")
-    }
-  }
 }

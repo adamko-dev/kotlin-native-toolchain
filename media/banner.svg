@@ -1,0 +1,79 @@
+<svg
+  id="banner"
+  viewBox="0 0 144 32"
+  width="1728"
+  height="384"
+  xmlns="http://www.w3.org/2000/svg"
+  style="background-color: black;"
+>
+  <defs id="banner-defs">
+    <style><![CDATA[
+      /*
+      Embedded because GitHub shows README images as <img>, which can't load external fonts.
+      Subset to the glyphs of 'K/N Toolchain' and 'Kotlin Native Toolchain':
+      https://fonts.googleapis.com/css2?family=JetBrains+Mono&text=Kotlin%20Native%20Toolchain%2F
+      */
+      @font-face {
+        font-family: 'JetBrains Mono';
+        font-style: normal;
+        font-weight: 400;
+        src: url(data:font/woff2;base64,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) format('woff2');
+      }
+    ]]></style>
+
+    <!-- Copied from logo.svg, which explains how the chain is drawn. -->
+    <rect id="chain-link-shape" x="0" y="0" width="36" height="23" rx="11.5"/>
+    <linearGradient id="chain-orange-gradient" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="36" y2="23">
+      <stop offset="0" stop-color="#FFA23A"/>
+      <stop offset="1" stop-color="#F0542C"/>
+    </linearGradient>
+    <linearGradient id="chain-blue-gradient" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="36" y2="23">
+      <stop offset="0" stop-color="#3FA9FF"/>
+      <stop offset="1" stop-color="#6A4DF5"/>
+    </linearGradient>
+    <filter id="chain-drop-shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="1.5" stdDeviation="1.2" flood-color="#000" flood-opacity="0.45"/>
+    </filter>
+    <mask id="chain-blue-under-orange-mask" maskUnits="userSpaceOnUse" x="-40" y="-40" width="144" height="144">
+      <rect x="-40" y="-40" width="144" height="144" fill="#fff"/>
+      <use href="#chain-link-shape" transform="translate(3,20.5)" clip-path="url(#chain-top-half)"
+           fill="none" stroke="#000" stroke-width="14"/>
+    </mask>
+    <mask id="chain-orange-under-blue-mask" maskUnits="userSpaceOnUse" x="-40" y="-40" width="144" height="144">
+      <rect x="-40" y="-40" width="144" height="144" fill="#fff"/>
+      <use href="#chain-link-shape" transform="translate(25,20.5)" clip-path="url(#chain-bottom-half)"
+           fill="none" stroke="#000" stroke-width="14"/>
+    </mask>
+    <clipPath id="chain-top-half">
+      <rect x="-40" y="-40" width="144" height="51.5"/>
+    </clipPath>
+    <clipPath id="chain-bottom-half">
+      <rect x="-40" y="11.5" width="144" height="144"/>
+    </clipPath>
+  </defs>
+
+  <rect id="black-background" width="100%" height="100%"/>
+
+  <!-- The 64×64 logo, scaled to 28×28 and inset 2 from the top-left corner. -->
+  <g id="logo" transform="translate(2,2) scale(0.4375)">
+    <g filter="url(#chain-drop-shadow)">
+      <g transform="rotate(-45 32 32)">
+        <g mask="url(#chain-orange-under-blue-mask)">
+          <use href="#chain-link-shape" transform="translate(3,20.5)"
+               fill="none" stroke="#000" stroke-opacity="0.85" stroke-width="14"/>
+          <use href="#chain-link-shape" transform="translate(3,20.5)"
+               fill="none" stroke="url(#chain-orange-gradient)" stroke-width="10"/>
+        </g>
+        <g mask="url(#chain-blue-under-orange-mask)">
+          <use href="#chain-link-shape" transform="translate(25,20.5)"
+               fill="none" stroke="#000" stroke-opacity="0.85" stroke-width="14"/>
+          <use href="#chain-link-shape" transform="translate(25,20.5)"
+               fill="none" stroke="url(#chain-blue-gradient)" stroke-width="10"/>
+        </g>
+      </g>
+    </g>
+  </g>
+
+  <!-- Centred on the logo: the baseline is half the cap height (~0.73em) below the middle. -->
+  <text id="title" x="36" y="20.7" font-family="JetBrains Mono, monospace" font-size="13" fill="#fff">K/N Toolchain</text>
+</svg>

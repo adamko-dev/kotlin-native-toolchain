@@ -11,8 +11,6 @@ out/
 !.idea/codeStyles/
 !.idea/codeStyles/**
 
-!.idea/icon.png
-
 
 *~
 
@@ -105,3 +103,9 @@ build/
 
 # Avoid ignoring Gradle wrapper jar file (.jar files are usually ignored)
 !gradle-wrapper.jar
+
+examples/**/gradlew
+examples/**/gradlew.bat
+examples/**/.idea/**
+
+examples/**/gradle/wrapper/**

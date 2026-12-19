@@ -1,3 +1,4 @@
+import ext.updateIdeaIcon
 import ext.excludeProjectConfigurationDirs
 
 plugins {
@@ -52,3 +53,7 @@ tasks.register("nmcpPublish") {
   dependsOn(tasks.nmcpPublishAggregationToCentralPortal)
   dependsOn(tasks.nmcpPublishAggregationToCentralPortalSnapshots)
 }
+
+updateIdeaIcon(
+  logo = layout.settingsDirectory.file("media/logo.svg"),
+)
